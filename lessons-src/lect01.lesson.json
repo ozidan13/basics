@@ -1,0 +1,600 @@
+{
+  "id": "basics-lect01",
+  "title": "أساسيات الـ IT والويب — المحاضرة الأولى",
+  "subtitle": "IT Fundamentals, Hardware, Software, Internet & Web Trio — شرح 3D + ألعاب بالعامية المصرية",
+  "lang": "html",
+  "summary": [
+    "الـ IT بيتكون من ركنين أساسيين: Computer Technology (معالجة البيانات لمعلومات) و Communications Technology (نقل وتبادل المعلومات عبر الشبكات).",
+    "الفرق الجوهري: الـ Internet هو البنية التحتية والشبكة العالمية نفسها، أما الـ Web (WWW) فهو الصفحات والمواقع اللي بتفتحها فوق الإنترنت، والـ Cyberspace بيشمل عالم الاتصالات كله.",
+    "أي كمبيوتر شغال بدورة IPO: Input (إدخال) ← Process (معالجة في الـ CPU والـ RAM المتطايرة) ← Output (إخراج) ← Storage (تخزين دائم على SSD/HDD)، و1 Kilobyte = 1024 Bytes.",
+    "الـ System Software (زي نظام التشغيل OS) بيشغّل الجهاز نفسه، أما الـ Application Software (زي المتصفح وVS Code) فبيعمل مهمة محددة للمستخدم.",
+    "تطوير الويب بيقوم على 3 لغات متكاملة: HTML (الهيكل)، CSS (التنسيق والشكل)، وJavaScript (التفاعل والمنطق)."
+  ],
+  "levels": [
+    {
+      "id": "it-1",
+      "num": 1,
+      "title": "يعني إيه IT وتأثيره في حياتنا",
+      "en": "Core Concepts & IT in Everyday Life",
+      "docs": [
+        {
+          "tab": "ركنَي الـ IT",
+          "heading": "يعني إيه Information Technology؟",
+          "body": [
+            "الـ <bdi>Information Technology (IT)</bdi> هو أي تكنولوجيا بنستخدمها عشان ننتج معلومة، نعالجها، نخزنها، أو نبعتها لحد تاني في أي مكان في العالم.",
+            "الـ <bdi>IT</bdi> قايم على ركنين أساسيين مبيشتغلوش من غير بعض: الأول هو <bdi>Computer Technology</bdi> (آلة قابلة للبرمجة بتاخد بيانات خام <bdi>Data</bdi> وتطلع معلومة مفيدة <bdi>Information</bdi>)، والتاني هو <bdi>Communications Technology</bdi> (الأجهزة والشبكات اللي بتنقل الداتا زي الموبايلات والإنترنت)."
+          ],
+          "callout": {
+            "kind": "analogy",
+            "title": "بالبساطة كده",
+            "text": "الكمبيوتر زي «مطبخ ذكي» بتديله بيانات خام (أرقام وحقائق) وهو «يطبخها» ويطلعلك معلومة مفيدة، والاتصالات هي «الدليفري السريع» اللي بيوصل المعلومة دي لأي مكان في العالم في ثانية!"
+          },
+          "cards": [
+            { "title": "التعليم (Education)", "code": "Distance Learning", "desc": "التعليم التفاعلي والتعلم عن بعد بقى أرخص وأمتع؛ بس خد بالك من الـ Misuse زي اللعب عالموبايل في الحصة أو الغش." },
+            { "title": "الصحة (Health)", "code": "Telemedicine", "desc": "الدكتور يقدر يعالج مريض في بلد تانية عن بعد، والروبوتات الجراحية بتعمل عمليات دقيقة جداً." },
+            { "title": "المال والأعمال", "code": "Virtual Money", "desc": "محفظتك بقت على موبايلك (Cashless Society)، وظهرت ظاهرة Showrooming إنك تشوف المنتج في المحل وتشتريه أونلاين أرخص." },
+            { "title": "الحكومة والوظائف", "code": "E-Gov & Careers", "desc": "خدمات إلكترونية سريعة وقواعد بيانات، بس فيه تحديات زي اختراق الخصوصية. وفي الشغل محتاج مهارات أساسية ووعي بإن اللي بتكتبه عالنت مبيتمسحش!" }
+          ]
+        },
+        {
+          "tab": "مقارنة الاستخدامات",
+          "heading": "فوائد الـ IT مقابل مخاطر سوء الاستخدام",
+          "body": [
+            "التكنولوجيا سلاح ذو حدين: بتوفر وقت وفلوس في التعليم والصحة والبنوك والحكومة، لكن لازم تنتبه لمشاكل زي <bdi>Privacy</bdi> (اختراق الخصوصية)، تشتيت الانتباه في المحاضرات، والأثر الرقمي الدائم على السوشيال ميديا."
+          ],
+          "table": {
+            "headers": ["المجال", "الفائدة الأساسية", "تحدي أو تحذير مهم"],
+            "rows": [
+              ["التعليم", "تعلم فردي تفاعلي وتعليم عن بعد", "الـ Misuse: الشات واللعب وقت الحصة أو الغش"],
+              ["الصحة", "Telemedicine وجراحات بالروبوت", "حماية السجلات الطبية السرية"],
+              ["المال والتجارة", "محافظ إلكترونية وتحويل فوري وShowrooming", "الاحتيال الإلكتروني وأمان البطاقات"],
+              ["الحكومة والعمل", "خدمات أونلاين وتقديم CV إلكتروني", "اختراق الخصوصية والسمعة الرقمية الدائمة"]
+            ]
+          },
+          "warning": "خلي بالك دايماً من اللي بتكتبه أو بتشاركه على الإنترنت — الشركات بتراجع البصمة الرقمية للمتقدمين قبل التوظيف!"
+        }
+      ],
+      "stages": [
+        {
+          "id": "it1-ch1",
+          "type": "choice",
+          "prompt": "الـ Information Technology (IT) بيتكون من إيه بالظبط؟",
+          "options": [
+            { "t": "Computer Technology و Communications Technology مع بعض", "why": "بالظبط! الكمبيوتر بيعالج البيانات لمعلومات، والاتصالات بتنقلها للعالم." },
+            { "t": "Computer Technology فقط (أجهزة الكمبيوتر بس)", "why": "ده نص الصورة بس — من غير الاتصالات والشبكات مش هنقدر نتبادل المعلومات." },
+            { "t": "تصليح الهاردوير وبيع الموبايلات بس", "why": "لأ، الـ IT أوسع بكتير: إنتاج ومعالجة وتخزين ونقل المعلومات." }
+          ],
+          "answer": 0,
+          "hint": "افتكر الركنين الأساسيين: معالجة البيانات + نقلها."
+        },
+        {
+          "id": "it1-bk1",
+          "type": "buckets",
+          "layout": "columns",
+          "prompt": "صنّف كل موقف: هل ده استخدام مفيد للـ IT ولا سوء استخدام (Misuse) / تحدي؟",
+          "buckets": [
+            { "id": "good", "label": "استخدام مفيد ✅" },
+            { "id": "bad", "label": "Misuse أو تحدي ⚠️" }
+          ],
+          "items": [
+            { "t": "Telemedicine لعلاج مريض عن بعد", "b": "good", "why": "ده من أعظم تطبيقات الـ IT في الصحة!" },
+            { "t": "الشات واللعب على الموبايل وقت الحصة", "b": "bad", "why": "ده مثال كلاسيكي على الـ Misuse في التعليم." },
+            { "t": "التعلم عن بعد (Distance Learning)", "b": "good", "why": "بيوفر وقت وتكلفة ويوصل التعليم لأي مكان." },
+            { "t": "اختراق خصوصية البيانات الشخصية", "b": "bad", "why": "ده من أخطر تحديات الحكومة الإلكترونية والإنترنت." },
+            { "t": "الدفع الإلكتروني بالمحفظة (Virtual Money)", "b": "good", "why": "بيسهّل المعاملات في الـ Cashless Society." },
+            { "t": "الغش الإلكتروني في الامتحانات", "b": "bad", "why": "سوء استخدام بيضيع قيمة التعلم." }
+          ],
+          "hint": "فرّق بين اللي بيفيد الإنسان واللي بيضره أو بيشتته."
+        }
+      ]
+    },
+    {
+      "id": "it-2",
+      "num": 2,
+      "title": "الإنترنت والويب والـ Cyberspace",
+      "en": "Cyberspace, Internet vs World Wide Web",
+      "docs": [
+        {
+          "tab": "رحلة صفحة الويب",
+          "heading": "إيه الفرق بين Cyberspace و Internet و Web؟",
+          "body": [
+            "ناس كتير بتخلط بين المصطلحات دي رغم إن الفرق بينهم بسيط وعبقري: <bdi>Cyberspace</bdi> هو العالم الافتراضي الكامل لكل الاتصالات السلكية واللاسلكية.",
+            "جوا العالم ده فيه <bdi>The Internet</bdi> (الشبكة العالمية الضخمة اللي بتربط ملايين الشبكات ببعض)، وفوق الإنترنت بتشتغل خدمة <bdi>The World Wide Web (WWW)</bdi> وهي المواقع والصفحات اللي بتفتحها بالمتصفح."
+          ],
+          "callout": {
+            "kind": "analogy",
+            "title": "تشبيه الطريق والعربيات",
+            "text": "الـ Internet هو شبكة الطرق والكباري والأسلاك نفسها، أما الـ Web فهو المحلات والصفحات اللي بتزورها فوق الطريق ده! والـ Server هو الكمبيوتر المركزي اللي شايل الموقع وبيرد على جهازك (Client)."
+          },
+          "scene": {
+            "title": "How the Web Works (Client → Server)",
+            "nodes": [
+              { "id": "client", "icon": "browser", "label": "Client Browser", "sub": "Your Laptop", "x": 110, "y": 215 },
+              { "id": "router", "icon": "router", "label": "Home Router", "sub": "Wi-Fi Gateway", "x": 290, "y": 140 },
+              { "id": "net", "icon": "cloud", "label": "The Internet", "sub": "Network of Networks", "x": 470, "y": 265 },
+              { "id": "server", "icon": "server", "label": "Web Server", "sub": "Hosts Website", "x": 635, "y": 165 }
+            ],
+            "links": [
+              { "from": "client", "to": "router", "label": "Wi-Fi" },
+              { "from": "router", "to": "net", "label": "ISP" },
+              { "from": "net", "to": "server", "label": "TCP/IP" }
+            ],
+            "steps": [
+              {
+                "title": "المتصفح يطلب الموقع",
+                "say": "لما تكتب عنوان موقع في الـ <bdi>Browser</bdi>، جهازك (<bdi>Client</bdi>) بيبعت <bdi>Request</bdi> للـ <bdi>Router</bdi> بتاع البيت.",
+                "from": "client",
+                "to": "router",
+                "tone": "amber",
+                "packet": "GET /index.html",
+                "badge": { "node": "client", "text": "https://codehub.dev" },
+                "facts": [["ROLE", "Client"], ["ACTION", "Send Request"]]
+              },
+              {
+                "title": "العبور عبر الإنترنت",
+                "say": "الـ <bdi>Router</bdi> بيسلّم الطلب لشبكة <bdi>The Internet</bdi> (شبكة الشبكات العالمية) عشان توجّهه للسيرفر الصح.",
+                "from": "router",
+                "to": "net",
+                "tone": "blue",
+                "packet": "Route via ISP",
+                "facts": [["LAYER", "Internet Backbone"], ["PROTOCOL", "IP Routing"]]
+              },
+              {
+                "title": "الوصول للـ Web Server",
+                "say": "الطلب بيوصل للـ <bdi>Web Server</bdi> — الكمبيوتر المركزي اللي شايل ملفات الـ <bdi>HTML/CSS/JS</bdi> وبيجهز الرد.",
+                "from": "net",
+                "to": "server",
+                "tone": "violet",
+                "packet": "Find Page Files",
+                "badge": { "node": "server", "text": "200 OK Ready" },
+                "inspect": {
+                  "summary": "HTTP Web Page Request",
+                  "segments": [
+                    { "name": "IP Header", "bytes": 20, "tone": "blue" },
+                    { "name": "TCP Header", "bytes": 20, "tone": "teal" },
+                    { "name": "HTTP GET", "bytes": 64, "tone": "amber" }
+                  ],
+                  "layers": [
+                    { "name": "INTERNET (IP)", "tone": "blue", "fields": [["From", "Home Router"], ["To", "Web Server IP"]] },
+                    { "name": "WEB (HTTP)", "tone": "amber", "fields": [["Method", "GET"], ["Page", "/index.html"]] }
+                  ],
+                  "raw": "GET /index.html HTTP/1.1\nHost: codehub.dev\nUser-Agent: Browser"
+                }
+              },
+              {
+                "title": "الرد بصفحة الويب",
+                "say": "الـ <bdi>Server</bdi> بيرجّع ملفات الصفحة عبر الإنترنت لحد ما المتصفح يعرضها قدامك في أجزاء من الثانية!",
+                "from": "server",
+                "to": "client",
+                "tone": "green",
+                "packet": "200 OK (HTML)",
+                "focus": "all",
+                "badge": { "node": "client", "text": "Page Rendered ✓" },
+                "facts": [["STATUS", "200 OK"], ["RESULT", "Web Page Displayed"]]
+              }
+            ]
+          },
+          "tip": "الـ Email للشغل الرسمي والشركات، أما الـ Texting / Chat فللتواصل السريع مع صحابك!"
+        }
+      ],
+      "stages": [
+        {
+          "id": "it2-trace",
+          "type": "trace",
+          "prompt": "الـ Router استلم طلب الصفحة من اللابتوب ووصّله لشبكة الـ Internet — المحطة اللي شايلة ملفات الموقع وهترد بالصفحة هي مين؟ اضغط على الـ Node الصح!",
+          "from": "net",
+          "answer": "server",
+          "packet": "GET /index.html",
+          "history": [
+            { "from": "client", "to": "router", "packet": "Wi-Fi", "tone": "amber" },
+            { "from": "router", "to": "net", "packet": "ISP", "tone": "blue" }
+          ],
+          "nodes": [
+            { "id": "client", "icon": "browser", "label": "Client", "why": "ده جهازك اللي طلب الصفحة أصلاً." },
+            { "id": "router", "icon": "router", "label": "Router", "why": "الـ Router عدّى الطلب خلاص للإنترنت." },
+            { "id": "net", "icon": "cloud", "label": "Internet", "why": "الطلب واقف هنا دلوقتي — فين الكمبيوتر المركزي اللي شايل الموقع؟" },
+            { "id": "server", "icon": "server", "label": "Web Server", "why": "عاش! الـ Server هو الكمبيوتر المركزي اللي شايل ملفات الموقع وبيرد على الـ Client." }
+          ],
+          "links": [
+            { "from": "client", "to": "router" },
+            { "from": "router", "to": "net" },
+            { "from": "net", "to": "server" }
+          ],
+          "hint": "مين الكمبيوتر المركزي اللي بيقدّم الخدمات للـ Clients؟",
+          "why": "الـ Web Server هو اللي بيستضيف ملفات الموقع ويرد بيها."
+        },
+        {
+          "id": "it2-match",
+          "type": "match",
+          "prompt": "وصّل كل مصطلح بتعريفه الدقيق:",
+          "pairs": [
+            ["Cyberspace", "عالم الاتصالات السلكية واللاسلكية كله"],
+            ["The Internet", "الشبكة العالمية اللي بتربط ملايين الشبكات"],
+            ["World Wide Web", "الصفحات والمواقع اللي بنفتحها على الإنترنت"],
+            ["Server", "كمبيوتر مركزي بيقدّم بيانات وخدمات للـ Clients"]
+          ],
+          "hint": "الإنترنت هو البنية التحتية، والويب هو الصفحات اللي فوقه."
+        }
+      ]
+    },
+    {
+      "id": "it-3",
+      "num": 3,
+      "title": "إزاي الكمبيوتر بيشتغل؟ (Hardware & IPO)",
+      "en": "How Computers Work, Hardware & Storage Units",
+      "docs": [
+        {
+          "tab": "دورة الـ IPO والهاردوير",
+          "heading": "إزاي الكمبيوتر بيحوّل الـ Data لـ Information؟",
+          "body": [
+            "أي عملية في الدنيا جوا الكمبيوتر بتمشي في دورة ثابتة اسمها <bdi>IPO Cycle</bdi>: أولاً <bdi>Input</bdi> (تدخّل بيانات بالكيبورد أو الماوس)، ثانياً <bdi>Processing</bdi> (الـ <bdi>CPU</bdi> يعالجها بمساعدة الـ <bdi>RAM</bdi>)، ثالثاً <bdi>Output</bdi> (النتيجة تظهر على الشاشة أو السماعة)، ورابعاً <bdi>Storage</bdi> (حفظ دائم على الهارد أو الـ <bdi>SSD</bdi>).",
+            "خلي بالك من الفرق الحاسم بين <bdi>RAM</bdi> (<bdi>Random Access Memory</bdi>) والـ <bdi>Hard Drive/SSD</bdi>: الـ <bdi>RAM</bdi> ذاكرة مؤقتة متطايرة (<bdi>Volatile</bdi>) بتتمسح أول ما الكهربا تفصل، أما الـ <bdi>SSD/HDD</bdi> فتخزين دائم (<bdi>Secondary Storage</bdi>)."
+          ],
+          "callout": {
+            "kind": "analogy",
+            "title": "تشبيه الفرن والمكتب",
+            "text": "زي ما بتدخل العجين (Input) الفرن (Process) عشان يطلع عيش (Output)! وجوا الكيسة: الـ CPU هو المخ، الـ RAM هي ترابيزة المكتب اللي شغال عليها دلوقتي، والـ SSD هو الدولاب اللي بتحفظ فيه الملفات عشان متضيعش."
+          },
+          "scene": {
+            "title": "Computer IPO Cycle (Inside the System Unit)",
+            "nodes": [
+              { "id": "in", "icon": "client", "label": "Input", "sub": "Keyboard / Mouse", "x": 100, "y": 215 },
+              { "id": "cpu", "icon": "worker", "label": "CPU", "sub": "Processor Brain", "x": 325, "y": 135 },
+              { "id": "ram", "icon": "cache", "label": "RAM", "sub": "Volatile Memory", "x": 325, "y": 295 },
+              { "id": "disk", "icon": "db", "label": "SSD / HDD", "sub": "Permanent Storage", "x": 545, "y": 285 },
+              { "id": "out", "icon": "browser", "label": "Output", "sub": "Screen / Audio", "x": 635, "y": 140 }
+            ],
+            "links": [
+              { "from": "in", "to": "cpu" },
+              { "from": "cpu", "to": "ram", "label": "Fast Bus" },
+              { "from": "cpu", "to": "disk" },
+              { "from": "cpu", "to": "out" }
+            ],
+            "steps": [
+              {
+                "title": "١. الإدخال (Input)",
+                "say": "المستخدم بيدخّل بيانات خام (كتابة، ضغطة ماوس، صوت) فتروح عبر الـ <bdi>Motherboard</bdi> للمعالج.",
+                "from": "in",
+                "to": "cpu",
+                "tone": "amber",
+                "packet": "Raw Data (Input)",
+                "facts": [["STAGE", "Input"], ["DEVICES", "Keyboard, Mouse, Mic"]]
+              },
+              {
+                "title": "٢. التحميل في الـ RAM المؤقتة",
+                "say": "الـ <bdi>CPU</bdi> بيحط البيانات اللي شغال عليها حالياً في الـ <bdi>RAM</bdi> عشان سريعة جداً — لكنها متطايرة بتتمسح لما الجهاز يقفل!",
+                "from": "cpu",
+                "to": "ram",
+                "tone": "blue",
+                "packet": "Load in RAM",
+                "badge": { "node": "ram", "text": "VOLATILE (Clears on Off)" },
+                "facts": [["MEMORY", "RAM (Primary)"], ["VOLATILE", "Yes — Temporary"]]
+              },
+              {
+                "title": "٣. الحفظ الدائم (Storage)",
+                "say": "لما تدوس <bdi>Save</bdi>، البيانات بتتنقل للـ <bdi>SSD / Hard Drive</bdi> عشان تفضل محفوظة حتى بعد ما تفصل الكهربا.",
+                "from": "cpu",
+                "to": "disk",
+                "tone": "violet",
+                "packet": "Save File (SSD)",
+                "facts": [["STORAGE", "Secondary (Permanent)"], ["UNIT", "1 KB = 1024 Bytes"]]
+              },
+              {
+                "title": "٤. الإخراج (Output)",
+                "say": "أخيراً الـ <bdi>CPU</bdi> بيبعت المعلومة الجاهزة للشاشة أو السماعة أو الطابعة عشان تشوف النتيجة!",
+                "from": "cpu",
+                "to": "out",
+                "tone": "green",
+                "packet": "Useful Info (Output)",
+                "focus": "all",
+                "badge": { "node": "out", "text": "Result Ready ✓" },
+                "facts": [["STAGE", "Output"], ["DEVICES", "Monitor, Printer, Speaker"]]
+              }
+            ]
+          }
+        },
+        {
+          "tab": "أنواع الكمبيوتر ووحدات القياس",
+          "heading": "من الـ Supercomputer لحد الميكرويف + وحدات البايت",
+          "body": [
+            "الكمبيوتر مش بس <bdi>Desktop</bdi> و<bdi>Laptop</bdi> و<bdi>Tablet</bdi>! حتى جوا عربيتك والغسالة والميكرويف فيه كمبيوتر صغير مدمج اسمه <bdi>Microcontroller</bdi> (متحكم دقيق) مصمم لمهمة محددة.",
+            "وزي ما بنقيس الوزن بالجرام والكيلو، بنقيس البيانات بالـ <bdi>Bit</bdi> (0 أو 1) والـ <bdi>Byte</bdi> (8 bits = حرف واحد)، وكل وحدة أكبر بتساوي <strong>1024</strong> من اللي قبلها!"
+          ],
+          "table": {
+            "headers": ["الوحدة", "الاختصار", "بتساوي قد إيه؟"],
+            "rows": [
+              ["Bit", "<code>b</code>", "أصغر وحدة (0 أو 1)"],
+              ["Byte", "<code>B</code>", "8 bits (حرف واحد زي A)"],
+              ["Kilobyte", "<code>KB</code>", "1,024 Bytes (حوالي نص صفحة نص)"],
+              ["Megabyte", "<code>MB</code>", "1,024 KB (صورة عالية الجودة أو ملف صوت)"],
+              ["Gigabyte", "<code>GB</code>", "1,024 MB (أفلام وألعاب وأنظمة تشغيل)"],
+              ["Terabyte", "<code>TB</code>", "1,024 GB (هارد ديسك كامل)"]
+            ]
+          },
+          "tip": "ركز في رقم 1024 (مش 1000) في الامتحانات — لأن الكمبيوتر شغال بالنظام الثنائي (2¹⁰ = 1024)!"
+        }
+      ],
+      "stages": [
+        {
+          "id": "it3-ord",
+          "type": "order",
+          "prompt": "رتّب خطوات دورة عمل أي كمبيوتر (IPO Cycle) من البداية للنهاية:",
+          "items": [
+            "إدخال البيانات الخام (Input)",
+            "معالجة البيانات في الـ CPU والـ RAM (Process)",
+            "إخراج المعلومة المفيدة على الشاشة (Output)",
+            "حفظ الملف بشكل دائم على الـ SSD (Storage)"
+          ],
+          "hint": "فكّر في العجين والفرن: تدخّل ← تعالج ← تطلّع النتيجة ← تخزّن.",
+          "why": "الدورة القياسية: Input → Process → Output → Storage."
+        },
+        {
+          "id": "it3-bk",
+          "type": "buckets",
+          "layout": "columns",
+          "prompt": "صنّف كل قطعة هاردوير: هل هي Input ولا Output ولا Storage/Memory؟",
+          "buckets": [
+            { "id": "in", "label": "Input (إدخال)" },
+            { "id": "out", "label": "Output (إخراج)" },
+            { "id": "mem", "label": "Memory / Storage" }
+          ],
+          "items": [
+            { "t": "Keyboard & Mouse", "b": "in", "why": "بتدخّل بيهم أوامر وبيانات للجهاز." },
+            { "t": "Monitor (الشاشة)", "b": "out", "why": "بتعرضلك نتيجة المعالجة." },
+            { "t": "RAM (ذاكرة مؤقتة)", "b": "mem", "why": "Primary volatile memory لتشغيل البرامج." },
+            { "t": "Printer (الطابعة)", "b": "out", "why": "بتطلع المخرجات على ورق." },
+            { "t": "SSD / Hard Drive", "b": "mem", "why": "Secondary storage دائم للملفات." },
+            { "t": "Microphone", "b": "in", "why": "بيدخّل الصوت كبيانات للكمبيوتر." }
+          ],
+          "hint": "اسأل نفسك: الداتا داخلة للجهاز ولا خارجة منه ولا بتتخزّن؟"
+        },
+        {
+          "id": "it3-ch",
+          "type": "choice",
+          "prompt": "إيه نوع التخزين المتطاير (Volatile) اللي بيتمسح أول ما الكهربا تفصل؟",
+          "options": [
+            { "t": "Hard Drive / SSD", "why": "لأ، الهارد والـ SSD تخزين دائم ملفاتك بتفضل عليه." },
+            { "t": "RAM (Random Access Memory)", "why": "بالظبط! الـ RAM ذاكرة مؤقتة سريعة بتتمسح فور فصل الكهربا." },
+            { "t": "USB Flash Memory", "why": "الفلاشة تخزين دائم مش متطاير." }
+          ],
+          "answer": 1,
+          "hint": "افتكر «ترابيزة المكتب» اللي بتفضى أول ما تقفل الجهاز."
+        }
+      ]
+    },
+    {
+      "id": "it-4",
+      "num": 4,
+      "title": "الـ Software ومستقبل الـ IT",
+      "en": "System vs Application Software, Cloud & AI",
+      "docs": [
+        {
+          "tab": "أنواع الـ Software",
+          "heading": "الفرق بين System Software و Application Software",
+          "body": [
+            "الهاردوير من غير <bdi>Software</bdi> حتة حديد! والـ <bdi>Software</bdi> بيتقسم لنوعين رئيسيين:",
+            "<strong>1. System Software:</strong> الأساس اللي بيشغّل الجهاز ويدير الهاردوير، وعلى رأسه نظام التشغيل (<bdi>OS</bdi> زي Windows وLinux وmacOS وAndroid) مع الـ <bdi>Drivers</bdi> والـ <bdi>Utilities</bdi>.",
+            "<strong>2. Application Software:</strong> البرامج اللي بتسطبها عشان تعمل مهمة محددة ليك إنت كمستخدم، زي Chrome وVS Code وWord وExcel والألعاب."
+          ],
+          "callout": {
+            "kind": "analogy",
+            "title": "الفرق في جملة واحدة",
+            "text": "الـ System Software زي «مدير المصنع» اللي بيشغّل المكن والكهربا، والـ Application Software زي «الصنايعية» اللي بينتجوا المنتج اللي إنت محتاجه!"
+          },
+          "cards": [
+            { "title": "3 اتجاهات للـ Hardware", "code": "Smaller · Faster · Cheaper", "desc": "الأجهزة دايماً بتصغر في الحجم، وتبقى أسرع، وسعرها يقل." },
+            { "title": "التقارب (Convergence)", "code": "All-in-One", "desc": "تلاقي الكاميرا والتليفون والكمبيوتر والخرائط والبنك كلهم اتجمعوا في جهاز واحد (الموبايل)!" },
+            { "title": "الحوسبة السحابية (Cloud)", "code": "Cloud Computing", "desc": "ملفاتك وبرامجك على سيرفرات الإنترنت مش على جهازك بس، فتفتحها من أي مكان." },
+            { "title": "الذكاء الاصطناعي (AI)", "code": "Artificial Intelligence", "desc": "برامج وأنظمة بتحاكي قدرات الإنسان في التعلم والاستنتاج وحل المشاكل (زي ChatGPT والروبوتات)." }
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "it4-bk",
+          "type": "buckets",
+          "layout": "columns",
+          "prompt": "صنّف البرامج دي: System Software ولا Application Software؟",
+          "buckets": [
+            { "id": "sys", "label": "System Software (نظام)" },
+            { "id": "app", "label": "Application Software (تطبيقات)" }
+          ],
+          "items": [
+            { "t": "Windows / Linux OS", "b": "sys", "why": "نظام التشغيل هو أساس الـ System Software." },
+            { "t": "Microsoft Word & Excel", "b": "app", "why": "تطبيقات مكتبية لمهام المستخدم." },
+            { "t": "Device Drivers (تعريفات الكروت)", "b": "sys", "why": "بتخلّي النظام يتكلم مع الهاردوير." },
+            { "t": "VS Code & Chrome Browser", "b": "app", "why": "تطبيقات بتسطبها للبرمجة والتصفح." },
+            { "t": "Video Games", "b": "app", "why": "برامج ترفيهية للمستخدم." },
+            { "t": "macOS / Android", "b": "sys", "why": "أنظمة تشغيل بتدير الجهاز كله." }
+          ],
+          "hint": "لو الجهاز ميقدرش يشتغل من غيره يبقى System Software."
+        },
+        {
+          "id": "it4-match",
+          "type": "match",
+          "prompt": "وصّل كل اتجاه مستقبلي في الـ IT بمعناه:",
+          "pairs": [
+            ["Cloud Computing", "تخزين وتشغيل الملفات والبرامج عبر الإنترنت"],
+            ["Artificial Intelligence", "آلات بتحاكي التعلم والتفكير البشري"],
+            ["Convergence", "دمج عدة أجهزة ووظائف في جهاز واحد"],
+            ["Microcontroller", "كمبيوتر صغير مدمج جوا العربية أو الميكرويف"]
+          ],
+          "hint": "Cloud = سحابة/إنترنت، AI = تفكير وتعلم."
+        }
+      ]
+    },
+    {
+      "id": "it-5",
+      "num": 5,
+      "title": "مدخل تطوير الويب: HTML و CSS و JS",
+      "en": "Web Development Trio Overview",
+      "docs": [
+        {
+          "tab": "ثلاثي الويب",
+          "heading": "إزاي HTML و CSS و JavaScript بيكملوا بعض؟",
+          "body": [
+            "أي موقع ويب بتشوفه مبني على 3 لغات أساسية: <bdi>HTML</bdi> بتبني الهيكل والمحتوى بالتاجات (<bdi>h1, p, a, img, header, nav, footer</bdi>)، و<bdi>CSS</bdi> بتلوّن وتنسّق الشكل (والأفضل دايماً يكون <bdi>External CSS</bdi> في ملف مستقل)، و<bdi>JavaScript</bdi> بتضيف التفاعل والمنطق عبر المتغيرات والـ <bdi>Functions</bdi> وتعديل الـ <bdi>DOM</bdi>."
+          ],
+          "callout": {
+            "kind": "analogy",
+            "title": "تشبيه جسم الإنسان",
+            "text": "الـ HTML هو الهيكل العظمي، الـ CSS هو الهدوم والميكاب، وJavaScript هي العضلات والمخ اللي بتخلي الصفحة تتحرك وتتفاعل مع ضغطاتك!"
+          },
+          "filename": "first-page.html",
+          "lang": "html",
+          "code": "[[0|<!DOCTYPE html>]]\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  [[1|<title>أول صفحة</title>]]\n</head>\n<body>\n  [[2|<h1>أهلاً بعالم الويب!</h1>]]\n  <p>دي فقرة مبنية بـ HTML.</p>\n</body>\n</html>",
+          "spots": [
+            { "title": "<!DOCTYPE html>", "say": "إعلان رسمي للـ browser إن الملف ده HTML5 حديث." },
+            { "title": "<head> و <title>", "say": "الـ head زي بطاقة الهوية (معلومات عن الصفحة وعنوان التاب مش باينة في محتوى الصفحة)." },
+            { "title": "<body> و <h1>", "say": "الـ body هو المحتوى المرئي اللي الناس بتشوفه، وh1 هو العنوان الرئيسي." }
+          ],
+          "preview": "<h1>أهلاً بعالم الويب!</h1><p>دي فقرة مبنية بـ HTML.</p>",
+          "previewUrl": "file:///first-page.html"
+        },
+        {
+          "tab": "لمحة CSS و JS",
+          "heading": "الـ Selectors في CSS والـ Functions في JavaScript",
+          "body": [
+            "في <bdi>CSS</bdi> بنختار العنصر بـ <bdi>Selector</bdi>: باسم التاج (<bdi>p</bdi>)، أو بالكلاس (<bdi>.card</bdi> اللي ينفع يتكرر)، أو بالـ <bdi>ID</bdi> (<bdi>#hero</bdi> الفريد اللي مبيتكررش).",
+            "وفي <bdi>JavaScript</bdi> بنخزن البيانات في <bdi>let</bdi> (متغير) و<bdi>const</bdi> (ثابت)، ونكتب <bdi>Functions</bdi> تتفاعل مع أحداث المستخدم (<bdi>Events</bdi>) وتغيّر محتوى الصفحة عبر الـ <bdi>DOM</bdi>."
+          ],
+          "filename": "intro.js",
+          "lang": "js",
+          "code": "const [[0|course]] = \"IT & Web\";\nlet [[1|students]] = 120;\nconst greet = (name) => \"أهلاً يا \" + name;\nconsole.log(greet(\"أحمد\"));",
+          "spots": [
+            { "title": "const", "say": "ثابت — قيمته مش بتتغير بعد ما تتحدد." },
+            { "title": "let", "say": "متغير — ينفع تعدّل قيمته في أي وقت." }
+          ],
+          "console": ["أهلاً يا أحمد"]
+        }
+      ],
+      "stages": [
+        {
+          "id": "it5-exp",
+          "type": "explore",
+          "lang": "html",
+          "prompt": "اضغط على الأجزاء المظللة عشان تفحص هيكل أول صفحة HTML:",
+          "code": "[[0|<!DOCTYPE html>]]\n<html>\n  [[1|<head>]]<title>CodeHub</title></head>\n  [[2|<body>]]<h1>Hello Web!</h1></body>\n</html>",
+          "spots": [
+            { "title": "DOCTYPE", "say": "بيعرّف المتصفح إن ده HTML5." },
+            { "title": "<head>", "say": "بيانات الصفحة غير المرئية (زي العنوان وملف CSS)." },
+            { "title": "<body>", "say": "كل اللي هيظهر للمستخدم جوا الصفحة." }
+          ]
+        },
+        {
+          "id": "it5-slot",
+          "type": "slot",
+          "lang": "js",
+          "prompt": "ركّب سطر JavaScript الصح لتعريف ثابت (Constant) اسمه PI:",
+          "code": "[[0]] [[1]] = [[2]];",
+          "tokens": ["const", "PI", "3.14", "var"],
+          "answer": ["const", "PI", "3.14"],
+          "hint": "الثابت في JS بنكتبه بـ const مش var.",
+          "why": "const بتعرّف ثابت قيمته مش بتتغير زي PI = 3.14."
+        },
+        {
+          "id": "it5-bug",
+          "type": "bughunt",
+          "lang": "css",
+          "prompt": "في غلطة في الـ CSS Selector ده — إحنا عايزين نختار Class اسمه card مش ID! اصطاد الغلطة:",
+          "code": "[[0|#card]] {\n  [[ok|color: #ffffff;]]\n  [[ok|padding: 16px;]]\n}",
+          "bugs": [
+            { "why": "علامة # بتختار ID فريد! عشان تختار Class لازم تكتب نقطة .card." }
+          ],
+          "hint": "الـ Class بيبدأ بنقطة (.) والـ ID بيبدأ بهاشتاج (#)."
+        }
+      ]
+    },
+    {
+      "id": "it-boss",
+      "num": 6,
+      "title": "الاختبار الشامل — IT Knowledge Check",
+      "en": "Final Boss Exam (3 Hearts)",
+      "boss": true,
+      "stages": [
+        {
+          "id": "itb-1",
+          "type": "choice",
+          "prompt": "إيه هو تعريف الـ Computer الدقيق؟",
+          "options": [
+            { "t": "آلة قابلة للبرمجة متعددة الاستخدام بتعالج البيانات لمعلومات", "why": "ممتاز! Programmable multiuse machine بتحوّل Data لـ Information." },
+            { "t": "مجرد آلة حاسبة للأرقام بس", "why": "لأ، الكمبيوتر متعدد الاستخدامات ومش مجرد آلة حاسبة." },
+            { "t": "شاشة عرض للفيديوهات فقط", "why": "الشاشة Output hardware بس، مش الكمبيوتر كله." }
+          ],
+          "answer": 0,
+          "hint": "بياخد Data ويعملها Process عشان يطلع Information."
+        },
+        {
+          "id": "itb-2",
+          "type": "choice",
+          "prompt": "الـ 1 Kilobyte (KB) بيساوي كام Byte بالظبط؟",
+          "options": [
+            { "t": "1000 Byte", "why": "قريبة بس في الكمبيوتر بنستخدم قوى العدد 2 مش 1000." },
+            { "t": "1024 Byte", "why": "صح الصح! 2¹⁰ = 1024 Byte (حرف)." },
+            { "t": "8 Byte", "why": "8 bits = 1 Byte، مش 1 Kilobyte." }
+          ],
+          "answer": 1,
+          "hint": "2 أُس 10 بتساوي كام؟"
+        },
+        {
+          "id": "itb-3",
+          "type": "choice",
+          "prompt": "اختصار RAM معناه إيه؟",
+          "options": [
+            { "t": "Random Access Memory", "why": "معلّم! الذاكرة العشوائية المؤقتة (Primary Storage)." },
+            { "t": "Read Always Memory", "why": "لأ، حرف A اختصار لـ Access." },
+            { "t": "Run All Modules", "why": "لأ، الـ RAM هي Random Access Memory." }
+          ],
+          "answer": 0,
+          "hint": "Random ... Memory."
+        },
+        {
+          "id": "itb-4",
+          "type": "choice",
+          "prompt": "إيه وظيفة الـ Input Hardware؟",
+          "options": [
+            { "t": "عرض النتيجة النهائية", "why": "ده دور الـ Output Hardware زي الشاشة." },
+            { "t": "إدخال البيانات والأوامر للكمبيوتر", "why": "بالظبط! زي الكيبورد والماوس والمايك." },
+            { "t": "حفظ الملفات بشكل دائم", "why": "ده دور الـ Storage زي الـ SSD." }
+          ],
+          "answer": 1,
+          "hint": "Input = إدخال."
+        },
+        {
+          "id": "itb-5",
+          "type": "choice",
+          "prompt": "إيه الفرق بين الـ Internet والـ Web؟",
+          "options": [
+            { "t": "الاتنين نفس الحاجة بالظبط", "why": "لأ! فيه فرق مهم بين الشبكة نفسها وبين الصفحات اللي فوقها." },
+            { "t": "الـ Internet هو شبكة الشبكات العالمية، والـ Web هو الصفحات والمواقع اللي فوقها", "why": "عاش! الإنترنت هو البنية التحتية، والويب هو خدمة الصفحات فوقه." },
+            { "t": "الـ Web هو السلك والـ Internet هو جوجل", "why": "العكس تماماً! الإنترنت هو الشبكة والأسلاك، وجوجل مجرد موقع على الويب." }
+          ],
+          "answer": 1,
+          "hint": "افتكر تشبيه الطريق (Internet) والمحلات/الصفحات (Web)."
+        },
+        {
+          "id": "itb-6",
+          "type": "choice",
+          "prompt": "إيه أفضل طريقة لتنظيم كود CSS في مشروع حقيقي؟",
+          "options": [
+            { "t": "External CSS (ملف .css مستقل ومربوط بـ link)", "why": "صح ١٠٠٪! بيخلي الكود منظم وسهل الصيانة وإعادة الاستخدام." },
+            { "t": "Inline CSS جوا كل tag لوحده", "why": "ده بيخلّي التعديل كابوس في المشاريع الكبيرة." },
+            { "t": "ممنوع استخدام CSS مع HTML", "why": "لأ طبعاً، CSS هي المسؤولة عن تنسيق وتجميل HTML." }
+          ],
+          "answer": 0,
+          "hint": "كل حاجة في ملفها المنفصل."
+        }
+      ]
+    }
+  ],
+  "recall": [
+    { "q": "إيه الركنين الأساسيين للـ IT؟", "a": "Computer Technology (معالجة البيانات) و Communications Technology (نقل وتبادل البيانات)." },
+    { "q": "إيه الفرق بين Data و Information؟", "a": "الـ Data حقائق وأرقام خام، والـ Information هي النتيجة المفيدة بعد ما الكمبيوتر يعالجها." },
+    { "q": "إيه الفرق بين Internet و Web و Cyberspace؟", "a": "Cyberspace عالم الاتصالات كله، Internet شبكة الشبكات العالمية، والـ Web الصفحات والمواقع اللي بتفتحها فوق الإنترنت." },
+    { "q": "ليه الـ RAM بتتسمى Volatile Memory؟", "a": "لأنها ذاكرة مؤقتة بتتمسح تماماً أول ما الكهربا تفصل عن الجهاز." },
+    { "q": "1 Kilobyte بيساوي كام Byte؟", "a": "1024 Bytes (2¹⁰)." },
+    { "q": "إيه الفرق بين System Software و Application Software؟", "a": "الـ System Software (زي Windows/Linux) بيشغّل الجهاز، والـ Application Software (زي Chrome/VS Code) لمهام المستخدم." },
+    { "q": "إيه دور HTML و CSS و JavaScript في أي موقع؟", "a": "HTML للهيكل، CSS للشكل والتنسيق، وJavaScript للتفاعل والمنطق." },
+    { "q": "إيه الفرق بين .class و #id في CSS؟", "a": "الـ class (.) ينفع يتكرر على كذا عنصر، أما الـ id (#) لازم يكون فريد لعنصر واحد بس." }
+  ]
+}

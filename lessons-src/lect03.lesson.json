@@ -1,0 +1,466 @@
+{
+  "id": "basics-lect03",
+  "title": "CSS من الألف للياء — المحاضرة التالتة",
+  "subtitle": "Selectors, Box Model, Flexbox, Grid, Responsive, Animations & Variables — شرح 3D + ألعاب",
+  "lang": "css",
+  "summary": [
+    "External CSS (ملف .css مربوط بـ <link>) هو الأفضل لأنه بيفصل التصميم عن HTML ويتعاد استخدامه في كل الصفحات.",
+    "أولوية الـ Specificity: Element (0-0-1) الأضعف ← Class .name (0-1-0) متوسط ← ID #name (1-0-0) الأقوى.",
+    "حط * { box-sizing: border-box; } في كل مشروع عشان الـ padding والـ border يتحسبوا جوا الـ width المتوقع مش فوقه.",
+    "Flexbox لتوزيع بُعد واحد (row أو column)، و CSS Grid لبُعدين (rows + columns) — استخدم Grid للهيكل الكبير وFlexbox للتفاصيل.",
+    "Mobile-First مع @media (min-width) + CSS Variables (:root { --primary }) + transitions و @keyframes هم أساس أي Design System عصري."
+  ],
+  "levels": [
+    {
+      "id": "css-1",
+      "num": 1,
+      "title": "ليه CSS والـ Selectors والـ Specificity",
+      "en": "External CSS, Selectors, Specificity & Render Pipeline",
+      "docs": [
+        {
+          "tab": "رحلة الـ CSS والـ Specificity",
+          "heading": "إزاي المتصفح بيطبّق الـ CSS ومين بيكسب في التعارض؟",
+          "body": [
+            "لو <bdi>HTML</bdi> هو الهيكل، <bdi>CSS</bdi> هي الألوان والخطوط والتوزيع والحركة. عندك 3 طرق لكتابتها: <bdi>Inline</bdi> (جوا التاج، سيئ للصيانة)، <bdi>Internal</bdi> (جوا <bdi>&lt;style&gt;</bdi>)، و<strong>External CSS ⭐</strong> (ملف <bdi>style.css</bdi> مربوط بـ <bdi>&lt;link&gt;</bdi> — الأفضل دايماً!).",
+            "ولما أكتر من قاعدة <bdi>CSS</bdi> تستهدف نفس العنصر، المتصفح بيحسب الـ <bdi>Specificity</bdi>: الـ <bdi>Element</bdi> وزنه <bdi>0-0-1</bdi>، الـ <bdi>.class</bdi> وزنه <bdi>0-1-0</bdi>، والـ <bdi>#id</bdi> وزنه <bdi>1-0-0</bdi>."
+          ],
+          "callout": {
+            "kind": "analogy",
+            "title": "بالبلدي — قوة الـ Selectors",
+            "text": "Element = عادي (ضعيف). Class = مهم (متوسط وينفع يتكرر). ID = VIP (الأقوى وفريد). لو في تعارض — الأقوى يكسب!"
+          },
+          "scene": {
+            "title": "CSS Critical Rendering Path",
+            "nodes": [
+              { "id": "html", "icon": "dom", "label": "HTML → DOM", "sub": "Structure Tree", "x": 105, "y": 145 },
+              { "id": "css", "icon": "api", "label": "CSS → CSSOM", "sub": "Specificity Rules", "x": 105, "y": 285 },
+              { "id": "render", "icon": "worker", "label": "Render Tree", "sub": "Layout & Box Model", "x": 385, "y": 210 },
+              { "id": "paint", "icon": "browser", "label": "Screen Paint", "sub": "Styled Pixels", "x": 635, "y": 210 }
+            ],
+            "links": [
+              { "from": "html", "to": "render", "label": "Nodes" },
+              { "from": "css", "to": "render", "label": "Styles" },
+              { "from": "render", "to": "paint", "label": "Pixels" }
+            ],
+            "steps": [
+              {
+                "title": "تحليل ملف style.css وبناء CSSOM",
+                "say": "المتصفح بيقرأ قواعد الـ <bdi>CSS</bdi> ويحسب الـ <bdi>Specificity</bdi> لكل <bdi>Selector</bdi> عشان يعرف مين اللي يكسب.",
+                "from": "css",
+                "to": "render",
+                "tone": "amber",
+                "packet": "CSSOM + Specificity",
+                "codeLine": [1, 3],
+                "facts": [["ELEMENT", "0-0-1"], ["CLASS", "0-1-0"], ["ID", "1-0-0"]],
+                "inspect": {
+                  "summary": "CSS Specificity Cascade Resolution",
+                  "segments": [
+                    { "name": "Element (0-0-1)", "bytes": 20, "tone": "slate" },
+                    { "name": ".Class (0-1-0)", "bytes": 45, "tone": "blue" },
+                    { "name": "#ID (1-0-0)", "bytes": 80, "tone": "amber" }
+                  ],
+                  "layers": [
+                    { "name": "SPECIFICITY SCORE", "tone": "amber", "fields": [["p { color: gray }", "0-0-1 (Weak)"], [".special { color: blue }", "0-1-0 (Wins over p)"], ["#unique { color: red }", "1-0-0 (Wins over all)"]] }
+                  ],
+                  "raw": "p { color: gray; }         /* 0-0-1 */\n.special { color: blue; }  /* 0-1-0 */\n#unique { color: red; }    /* 1-0-0 — WINNER */"
+                }
+              },
+              {
+                "title": "دمج DOM مع CSSOM في Render Tree",
+                "say": "المتصفح بيدمج هيكل الـ <bdi>DOM</bdi> مع ألوان ومسافات الـ <bdi>CSSOM</bdi> ويحسب أبعاد كل صندوق (<bdi>Layout</bdi>).",
+                "from": "html",
+                "to": "render",
+                "tone": "blue",
+                "packet": "DOM + CSSOM",
+                "badge": { "node": "render", "text": "Compute Box Layout" }
+              },
+              {
+                "title": "رسم الصفحة المنسّقة (Paint)",
+                "say": "أخيراً المتصفح بيرسم الألوان والخطوط والظلال على الشاشة قدام المستخدم!",
+                "from": "render",
+                "to": "paint",
+                "tone": "green",
+                "packet": "Paint UI ✓",
+                "focus": "all",
+                "badge": { "node": "paint", "text": "Styled Page Ready ✓" }
+              }
+            ]
+          },
+          "filename": "specificity.css",
+          "lang": "css",
+          "code": "[[0|p]] { color: gray; }         /* وزن: 0-0-1 */\n[[1|.special]] { color: blue; }  /* وزن: 0-1-0 */\n[[2|#unique]] { color: red; }    /* وزن: 1-0-0 — الأقوى! */",
+          "spots": [
+            { "title": "Element Selector", "say": "أضعف وزن (0-0-1) — بيطبّق على كل الفقرات." },
+            { "title": "Class Selector (.)", "say": "وزن متوسط (0-1-0) — بيكسب على Element وينفع يتكرر." },
+            { "title": "ID Selector (#)", "say": "أقوى وزن (1-0-0) — VIP بيكسب على الاتنين." }
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "c1-trace",
+          "type": "trace",
+          "prompt": "المتصفح قرأ ملفات HTML و CSS وبنى الـ DOM والـ CSSOM — المحطة اللي بتدمجهم مع بعض وتعمل Layout قبل الرسم على الشاشة هي مين؟",
+          "from": "css",
+          "answer": "render",
+          "packet": "CSSOM Rules",
+          "history": [{ "from": "html", "to": "render", "packet": "DOM", "tone": "blue" }],
+          "nodes": [
+            { "id": "html", "icon": "dom", "label": "DOM", "why": "ده هيكل الـ HTML نفسه." },
+            { "id": "css", "icon": "api", "label": "CSSOM", "why": "الـ CSSOM طالع من هنا دلوقتي — فين المحطة اللي بتدمجه مع DOM؟" },
+            { "id": "render", "icon": "worker", "label": "Render Tree", "why": "عاش! الـ Render Tree بتدمج DOM + CSSOM وتحسب أبعاد كل عنصر قبل الرسم." },
+            { "id": "paint", "icon": "browser", "label": "Screen Paint", "why": "مبنرسمش قبل ما نجمع الـ DOM والـ CSSOM في Render Tree الأول!" }
+          ],
+          "links": [{ "from": "html", "to": "render" }, { "from": "css", "to": "render" }, { "from": "render", "to": "paint" }],
+          "hint": "الشجرة اللي بتجمع الـ DOM مع الـ CSSOM اسمها إيه؟",
+          "why": "الـ Render Tree هي المرحلة اللي بتدمج DOM + CSSOM قبل الـ Paint."
+        },
+        {
+          "id": "c1-ch",
+          "type": "choice",
+          "lang": "css",
+          "prompt": "العنصر <p id=\"hero\" class=\"note\"> هياخد أنهي لون بناءً على الـ Specificity؟",
+          "code": "p { color: gray; }\n.note { color: blue; }\n#hero { color: emerald; }",
+          "options": [
+            { "t": "emerald (الأخضر)", "why": "بالظبط! الـ ID (#hero) وزنه 1-0-0 هو الـ VIP وبيكسب الكل." },
+            { "t": "blue (الأزرق)", "why": "الـ Class وزنه 0-1-0 أضعف من الـ ID (1-0-0)." },
+            { "t": "gray (الرمادي)", "why": "الـ Element selector وزنه 0-0-1 الأضعف." }
+          ],
+          "answer": 0,
+          "hint": "قارن بين أوزان p و .note و #hero."
+        }
+      ]
+    },
+    {
+      "id": "css-2",
+      "num": 2,
+      "title": "الـ Box Model والألوان والخطوط",
+      "en": "Box Model, border-box, Units & Color Formats",
+      "docs": [
+        {
+          "tab": "Box Model & border-box",
+          "heading": "كل عنصر عبارة عن صندوق! وليه border-box سحري؟",
+          "body": [
+            "أي عنصر في <bdi>CSS</bdi> بيتكون من 4 طبقات من جوه لبره: <strong>Content</strong> (المحتوى) ← <strong>Padding</strong> (مسافة داخلية) ← <strong>Border</strong> (الإطار) ← <strong>Margin</strong> (مسافة خارجية بينه وبين جيرانه).",
+            "المشكلة الافتراضية (<bdi>content-box</bdi>): لو ادّيت كارت <bdi>width: 200px</bdi> و<bdi>padding: 20px</bdi>، العرض الفعلي بيكبر ويبقى <bdi>240px</bdi>! الحل السحري اللي تحطه في أول كل مشروع: <bdi>* { box-sizing: border-box; }</bdi>!"
+          ],
+          "callout": {
+            "kind": "analogy",
+            "title": "تشبيه الشنطة 20cm",
+            "text": "content-box = طلبت شنطة 20cm فحطولك الحشو برّاها فكبرت وبقت 24cm! أما border-box = كل حاجة (المحتوى + الـ padding + الـ border) جوا الـ 20cm بالظبط زي ما توقعت!"
+          },
+          "tip": "في المقاسات: استخدم rem للخطوط (نسبة من root font-size غالباً 16px)، و px للـ borders، و % أو vw/vh للتوزيع. وفي الألوان: HEX و RGBA (للشفافية) و HSL ممتازين!",
+          "filename": "box.css",
+          "lang": "css",
+          "code": "[[0|* { box-sizing: border-box; }]]\n.card {\n  width: 240px;\n  [[1|padding: 16px;]]\n  border: 2px solid #1f5fe0;\n  [[2|margin: 12px;]]\n}",
+          "spots": [
+            { "title": "box-sizing: border-box", "say": "بيخلي الـ padding والـ border محسوبين جوا الـ width (240px بالظبط)." },
+            { "title": "padding", "say": "المسافة الداخلية بين النص والإطار (بتاخد لون الخلفية)." },
+            { "title": "margin", "say": "المسافة الخارجية الشفافة اللي بتبعد العنصر عن جيرانه." }
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "c2-ord",
+          "type": "order",
+          "prompt": "رتّب طبقات الـ CSS Box Model من جوه (المركز) لبره:",
+          "items": ["Content (المحتوى نفسه)", "Padding (المسافة الداخلية)", "Border (الإطار)", "Margin (المسافة الخارجية)"],
+          "hint": "ابدأ بالنص جوه، وبعدين الحشو، وبعدين البرواز، وبعدين المسافة بينه وبين اللي جنبه.",
+          "why": "الترتيب الثابت للـ Box Model: Content → Padding → Border → Margin."
+        },
+        {
+          "id": "c2-patch",
+          "type": "patch",
+          "lang": "css",
+          "prompt": "صلّح كود الكارت ده في الـ Mini-IDE عشان العرض يفضل ثابت 220px باستخدام box-sizing: border-box و padding: 16px:",
+          "start": ".card {\n  width: 220px;\n  border: 2px solid #1f5fe0;\n}",
+          "previewHtml": "<div class=\"card\">كارت متظبط بـ border-box!</div>",
+          "chips": ["box-sizing: border-box;", "padding: 16px;"],
+          "checks": [
+            { "regex": "box-sizing\\s*:\\s*border-box", "label": "box-sizing: border-box", "fail": "ضيف box-sizing: border-box; عشان الـ padding ميكبّرش الكارت." },
+            { "regex": "padding\\s*:\\s*16px", "label": "padding: 16px", "fail": "ضيف padding: 16px; للمسافة الداخلية." }
+          ],
+          "solution": ".card {\n  width: 220px;\n  box-sizing: border-box;\n  padding: 16px;\n  border: 2px solid #1f5fe0;\n}",
+          "hint": "اكتب الخاصيتين جوا أقواس .card { ... }.",
+          "why": "border-box بيحفظ العرض 220px مهما زوّدت padding أو border."
+        }
+      ]
+    },
+    {
+      "id": "css-3",
+      "num": 3,
+      "title": "Display و Position بالتفصيل",
+      "en": "Display Modes & Positioning (relative / absolute / fixed / sticky)",
+      "docs": [
+        {
+          "tab": "Display & Position",
+          "heading": "الفرق بين static و relative و absolute و fixed و sticky",
+          "body": [
+            "خاصية <bdi>display</bdi> بتتحكم في سلوك العنصر: <bdi>block</bdi> (سطر كامل ويقبل width/height)، <bdi>inline</bdi> (جنب الكلام ومبيقبلش width/height)، <bdi>inline-block</bdi> (جنب الكلام <strong>ويقبل</strong> width/height)، و<bdi>none</bdi> (يختفي تماماً من الصفحة).",
+            "أما <bdi>position</bdi> فبتتحكم في مكان العنصر! أهم قاعدة عملية: عشان تحط شارة <bdi>position: absolute</bdi> في ركن كارت، <strong>لازم الأب ياخد <bdi>position: relative</bdi></strong>!"
+          ],
+          "callout": {
+            "kind": "analogy",
+            "title": "تشبيه الكرسي",
+            "text": "static = الكرسي في مكانه الطبيعي. relative = اتزحلق بس مكانه الأصلي محجوز. absolute = طار وقعد فوق أقرب أب relative. fixed = مسمّر في الشاشة حتى مع الـ scroll. sticky = عادي لحد ما يوصل لنقطة فيتثبت!"
+          },
+          "filename": "position.css",
+          "lang": "css",
+          "code": ".card {\n  [[0|position: relative;]] /* المرجع للابن */ \n}\n.badge {\n  [[1|position: absolute;]]\n  top: -10px;\n  right: -10px;\n}",
+          "spots": [
+            { "title": "position: relative على الأب", "say": "بيخلّي الكارت هو المرجع اللي الـ badge هيتحرك بالنسبة له." },
+            { "title": "position: absolute على الـ badge", "say": "بيطلع من الـ flow ويقف في الركن العلوي للكارت بالظبط." }
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "c3-match",
+          "type": "match",
+          "prompt": "وصّل كل قيمة position بسلوكها الحقيقي:",
+          "pairs": [
+            ["relative", "يتحرك من مكانه مع بقاء مكانه الأصلي محجوز"],
+            ["absolute", "يطلع من الـ flow ويتمركز بالنسبة لأقرب أب relative"],
+            ["fixed", "يتثبت في الشاشة حتى أثناء الـ scroll"],
+            ["sticky", "يمشي عادي مع الصفحة ويتثبت عند نقطة معينة"]
+          ],
+          "hint": "افتكر تشبيه الكرسي!"
+        },
+        {
+          "id": "c3-bug",
+          "type": "bughunt",
+          "lang": "css",
+          "prompt": "المطور حاول يدي عرض 200px لعنصر inline بس العرض متغيرش! اصطاد الغلطة:",
+          "code": ".tag {\n  [[0|display: inline;]]\n  [[ok|width: 200px;]]\n  [[ok|padding: 8px;]]\n}",
+          "bugs": [
+            { "why": "العنصر display: inline بيتجاهل width و height! لازم تحوّله لـ display: inline-block أو block." }
+          ],
+          "hint": "مين الخاصية اللي بتمنع width يشتغل؟"
+        }
+      ]
+    },
+    {
+      "id": "css-4",
+      "num": 4,
+      "title": "Flexbox و CSS Grid (التوزيع الاحترافي)",
+      "en": "1D Flexbox vs 2D CSS Grid",
+      "docs": [
+        {
+          "tab": "Flexbox vs Grid",
+          "heading": "إمتى تستخدم Flexbox وإمتى CSS Grid؟",
+          "body": [
+            "<strong>Flexbox</strong> (<bdi>display: flex</bdi>) مصمم لبُعد واحد (صف <bdi>row</bdi> أو عمود <bdi>column</bdi>): <bdi>justify-content</bdi> بتوزّع العناصر على المحور الرئيسي (<bdi>space-between, center</bdi>)، و<bdi>align-items</bdi> بتحاذيهم على المحور العمودي، و<bdi>gap</bdi> بتعمل مسافات نضيفة بينهم.",
+            "<strong>CSS Grid</strong> (<bdi>display: grid</bdi>) مصمم لبُعدين (صفوف وأعمدة مع بعض) بوحدة <bdi>fr</bdi> المرنة زي <bdi>grid-template-columns: 1fr 2fr 1fr</bdi>."
+          ],
+          "callout": {
+            "kind": "analogy",
+            "title": "رف واحد vs جدول Excel",
+            "text": "Flexbox = رف واحد (يا أفقي يا رأسي). Grid = جدول Excel فيه صفوف وأعمدة. والاتنين صحاب: استخدم Grid للهيكل الكبير بتاع الصفحة وFlexbox لتوزيع العناصر جوا كل كارت أو Navbar!"
+          },
+          "filename": "layout.css",
+          "lang": "css",
+          "code": ".navbar {\n  [[0|display: flex;]]\n  [[1|justify-content: space-between;]]\n  align-items: center;\n  gap: 12px;\n}\n.dashboard {\n  display: grid;\n  [[2|grid-template-columns: 1fr 2fr 1fr;]]\n  gap: 16px;\n}",
+          "spots": [
+            { "title": "display: flex", "say": "يحوّل العنصر لـ Flex Container يرص أولاده بمرونة." },
+            { "title": "justify-content: space-between", "say": "يزق أول عنصر لليمين وآخر عنصر للشمال بمسافات متساوية بينهم." },
+            { "title": "1fr 2fr 1fr", "say": "3 أعمدة: اللي في النص ضعف عرض كل عمود جانبي!" }
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "c4-slot",
+          "type": "slot",
+          "lang": "css",
+          "prompt": "كمّل كود Flexbox عشان توزّع 3 عناصر بمسافات متساوية بينهم وتتوسّطهم عمودياً:",
+          "code": ".nav {\n  display: [[0]];\n  justify-content: [[1]];\n  align-items: [[2]];\n}",
+          "tokens": ["flex", "space-between", "center", "grid", "block"],
+          "answer": ["flex", "space-between", "center"],
+          "hint": "flex + space-between + center.",
+          "why": "display: flex مع justify-content: space-between و align-items: center هي وصفة أي Navbar!"
+        },
+        {
+          "id": "c4-bk",
+          "type": "buckets",
+          "layout": "columns",
+          "prompt": "اختار الأداة الأنسب لكل مهمة: Flexbox (بُعد واحد) ولا CSS Grid (بُعدين)؟",
+          "buckets": [
+            { "id": "flex", "label": "Flexbox (1D)" },
+            { "id": "grid", "label": "CSS Grid (2D)" }
+          ],
+          "items": [
+            { "t": "توزيع روابط Navbar أفقي", "b": "flex", "why": "صف واحد أفقي = Flexbox مثالي." },
+            { "t": "هيكل Dashboard كامل (Sidebar + Header + Main)", "b": "grid", "why": "صفوف وأعمدة متقاطعة = CSS Grid." },
+            { "t": "توسيط أيقونة ونص جوا زرار", "b": "flex", "why": "محاذاة بسيطة في بُعد واحد = Flexbox." },
+            { "t": "معرض صور 4 أعمدة × 3 صفوف", "b": "grid", "why": "شبكة ثنائية الأبعاد = CSS Grid." }
+          ],
+          "hint": "خط واحد = Flexbox، صفوف وأعمدة مع بعض = Grid."
+        }
+      ]
+    },
+    {
+      "id": "css-5",
+      "num": 5,
+      "title": "Responsive و Animations و CSS Variables",
+      "en": "Mobile-First Media Queries, Transitions, Keyframes & Custom Properties",
+      "docs": [
+        {
+          "tab": "Responsive & Modern CSS",
+          "heading": "Mobile-First + الحركة + CSS Variables",
+          "body": [
+            "<strong>Mobile-First:</strong> بتكتب تصميم الموبايل الأول كافتراضي (<bdi>width: 100%</bdi>)، وبعدين تضيف <bdi>@media (min-width: 768px)</bdi> للتابلت و<bdi>1200px</bdi> للديسكتوب.",
+            "<strong>الحركة:</strong> الـ <bdi>transition</bdi> لحركة ناعمة بين حالتين (محتاجة trigger زي <bdi>:hover</bdi>)، أما <bdi>@keyframes</bdi> فحركة متعددة الخطوات بتشتغل لوحدها. و<strong>CSS Variables</strong> (<bdi>:root { --primary: #1f5fe0; }</bdi>) بتخلّيك تغيّر ألوان الموقع كله من سطر واحد!"
+          ],
+          "scene": {
+            "title": "Mobile-First Responsive Cascade",
+            "nodes": [
+              { "id": "mob", "icon": "client", "label": "Mobile Base", "sub": "Default 100%", "x": 115, "y": 215 },
+              { "id": "tab", "icon": "dom", "label": "Tablet ≥768px", "sub": "2 Columns", "x": 370, "y": 140 },
+              { "id": "desk", "icon": "browser", "label": "Desktop ≥1200px", "sub": "3 Columns", "x": 625, "y": 215 }
+            ],
+            "steps": [
+              {
+                "title": "١. القاعدة الافتراضية للموبايل",
+                "say": "المتصفح بيطبّق <bdi>grid-template-columns: 1fr</bdi> أولاً على كل الشاشات (عمود واحد مريح للموبايل).",
+                "from": "mob",
+                "to": "mob",
+                "tone": "amber",
+                "packet": "1fr (Mobile)",
+                "codeLine": 2
+              },
+              {
+                "title": "٢. ترقية للتابلت بـ min-width: 768px",
+                "say": "لو الشاشة أكبر من <bdi>768px</bdi>، الـ <bdi>Media Query</bdi> بتتفعل وتخليهم عمودين تلقائياً!",
+                "from": "mob",
+                "to": "tab",
+                "tone": "blue",
+                "packet": "@media ≥768px",
+                "codeLine": [4, 6]
+              },
+              {
+                "title": "٣. ترقية للديسكتوب بـ min-width: 1200px",
+                "say": "وعلى شاشات الديسكتوب الواسعة، الـ <bdi>Grid</bdi> بتتوسع لـ 3 أعمدة مع استخدام <bdi>var(--gap)</bdi>.",
+                "from": "tab",
+                "to": "desk",
+                "tone": "green",
+                "packet": "@media ≥1200px",
+                "focus": "all",
+                "codeLine": 7
+              }
+            ]
+          },
+          "filename": "modern.css",
+          "lang": "css",
+          "code": ":root { --primary: #1f5fe0; --gap: 16px; }\n.cards { display: grid; grid-template-columns: 1fr; gap: var(--gap); }\n.btn { background: var(--primary); transition: transform 0.25s ease; }\n@media (min-width: 768px) {\n  .cards { grid-template-columns: repeat(2, 1fr); }\n}\n@media (min-width: 1200px) { .cards { grid-template-columns: repeat(3, 1fr); } }"
+        }
+      ],
+      "stages": [
+        {
+          "id": "c5-exp",
+          "type": "explore",
+          "lang": "css",
+          "prompt": "استكشف أساسيات الـ CSS الحديثة (Variables + Transition + Media Query):",
+          "code": ":root { [[0|--brand: #00ef98;]] }\n.btn { color: [[1|var(--brand)]]; [[2|transition: all 0.3s ease;]] }\n@media ([[3|min-width: 768px]]) { .btn { padding: 14px 28px; } }",
+          "spots": [
+            { "title": "--brand (Custom Property)", "say": "متغير CSS بيتعرّف في :root ويتستخدم في الموقع كله." },
+            { "title": "var(--brand)", "say": "قراءة قيمة المتغير — لو غيرت :root هيتغير هنا تلقائياً." },
+            { "title": "transition", "say": "حركة ناعمة بين حالتين (زي عند الـ hover)." },
+            { "title": "min-width: 768px", "say": "نهج Mobile-First: يطبّق التصميم الأكبر من 768px فما فوق." }
+          ]
+        },
+        {
+          "id": "c5-ch",
+          "type": "choice",
+          "prompt": "إيه الفرق الأساسي بين CSS transition و @keyframes animation؟",
+          "options": [
+            { "t": "transition لحركة بين حالتين (بتحتاج trigger زي hover)، أما @keyframes فحركة متعددة الخطوات تشتغل لوحدها", "why": "معلّم! ده الفرق الدقيق ١٠٠٪." },
+            { "t": "transition بتشتغل للألوان بس و @keyframes للأحجام بس", "why": "لأ، الاتنين بيشتغلوا على خصائص كتير زي transform و opacity والألوان." },
+            { "t": "@keyframes أبطأ وممنوع استخدامها", "why": "بالعكس! @keyframes ممتازة للحركات المتكررة والمعقدة." }
+          ],
+          "answer": 0,
+          "hint": "مين فيهم محتاج trigger زي hover ومين بيشتغل لوحده؟"
+        }
+      ]
+    },
+    {
+      "id": "css-boss",
+      "num": 6,
+      "title": "الاختبار الشامل — CSS Knowledge Check",
+      "en": "Final Boss Exam (3 Hearts)",
+      "boss": true,
+      "stages": [
+        {
+          "id": "cb-1",
+          "type": "choice",
+          "prompt": "إيه المشكلة اللي box-sizing: border-box بيحلها؟",
+          "options": [
+            { "t": "بيخلي الـ padding والـ border محسوبين جوا الـ width بدل ما يكبّروا حجم العنصر", "why": "عاش! الحجم اللي بتكتبه هو الحجم الفعلي." },
+            { "t": "بيمسح الـ border من العنصر", "why": "لأ، بيحافظ على الـ border بس بيحسبه جوا الـ width." },
+            { "t": "بيوسّط العنصر في نص الصفحة", "why": "التوسيط بيتعمل بـ margin: auto أو Flexbox." }
+          ],
+          "answer": 0,
+          "hint": "افتكر تشبيه الشنطة 20cm."
+        },
+        {
+          "id": "cb-2",
+          "type": "choice",
+          "prompt": "إيه أفضل وحدة قياس لحجم الخطوط (Typography) في المواقع الحديثة؟",
+          "options": [
+            { "t": "rem (نسبة من خط الـ root وبتحترم إعدادات المستخدم)", "why": "صح ١٠٠٪! مرنة وممتازة للـ Accessibility." },
+            { "t": "cm (سنتيمتر)", "why": "السنتيمتر للطباعة مش للشاشات." },
+            { "t": "fr", "why": "وحدة fr خاصة بأعمدة CSS Grid بس." }
+          ],
+          "answer": 0,
+          "hint": "نسبة من root font-size."
+        },
+        {
+          "id": "cb-3",
+          "type": "choice",
+          "prompt": "لو عايز عنصر position: absolute يتحرك بالنسبة للكارت الأب بتاعه، لازم الأب ياخد إيه؟",
+          "options": [
+            { "t": "position: relative", "why": "بالظبط! بدون position: relative على الأب، الابن هيطير بالنسبة للصفحة كلها." },
+            { "t": "position: static", "why": "static هو الافتراضي ومبيعتبرش مرجع للـ absolute." },
+            { "t": "display: inline", "why": "display مش هيحل مرجعية الـ absolute." }
+          ],
+          "answer": 0,
+          "hint": "أقرب أب positioned بياخد إيه؟"
+        },
+        {
+          "id": "cb-4",
+          "type": "choice",
+          "prompt": "يعني إيه نهج Mobile-First في Responsive Design؟",
+          "options": [
+            { "t": "تبدأ بتصميم الموبايل كافتراضي وتضيف @media (min-width) للشاشات الأكبر", "why": "عاش يا بطل! أنضف وأسرع بكتير على الموبايل." },
+            { "t": "تصمم للديسكتوب بس وتمنع الموبايل", "why": "لأ طبعاً، أغلب المستخدمين على الموبايل!" },
+            { "t": "تستخدم max-width بس دايماً", "why": "Mobile-First بيعتمد على min-width للتدرج من الأصغر للأكبر." }
+          ],
+          "answer": 0,
+          "hint": "ابدأ بالصغير وكبّر بـ min-width."
+        },
+        {
+          "id": "cb-5",
+          "type": "choice",
+          "prompt": "إيه الفائدة الكبرى من CSS Variables (:root { --primary })؟",
+          "options": [
+            { "t": "تحفظ الألوان والأحجام في مكان واحد — تغيير واحد يحدّث الموقع كله", "why": "صح الصح! ده أساس أي Design System محترف." },
+            { "t": "بتخلي الموقع يشتغل من غير HTML", "why": "لأ، CSS دايماً بتنسّق HTML." },
+            { "t": "بتسرّع الإنترنت", "why": "فايدتها الأساسية تنظيم الكود والـ Theming." }
+          ],
+          "answer": 0,
+          "hint": "Single source of truth للألوان والأحجام."
+        }
+      ]
+    }
+  ],
+  "recall": [
+    { "q": "إيه الفرق بين Inline و External CSS؟", "a": "Inline جوا التاج ومش reusable، أما External فملف .css منفصل مربوط بـ <link> وهو الأفضل للصيانة." },
+    { "q": "رتّب أوزان Specificity من الأضعف للأقوى.", "a": "Element (0-0-1) < Class (0-1-0) < ID (1-0-0)." },
+    { "q": "ليه بنكتب * { box-sizing: border-box; }؟", "a": "عشان الـ padding والـ border يتحسبوا جوا الـ width المتوقع وميكبّروش العنصر." },
+    { "q": "إيه الفرق بين relative و absolute؟", "a": "relative بيتحرك مع بقاء مكانه محجوز؛ absolute بيطلع من الـ flow ويتمركز بالنسبة لأقرب أب relative." },
+    { "q": "إيه الفرق بين Flexbox و CSS Grid؟", "a": "Flexbox بُعد واحد (row أو column)، و Grid بُعدين (rows + columns)." },
+    { "q": "إزاي نوزّع 3 عناصر بالتساوي بـ Flexbox؟", "a": "display: flex; justify-content: space-between;." },
+    { "q": "إيه الفرق بين transition و @keyframes؟", "a": "transition بين حالتين مع trigger (زي hover)؛ @keyframes متعددة الخطوات وتشتغل تلقائياً." },
+    { "q": "إزاي نعرّف ونستخدم CSS Variable؟", "a": "نعرّفه في :root { --primary: #1f5fe0; } ونقراه بـ var(--primary)." }
+  ]
+}

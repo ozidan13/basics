@@ -1,0 +1,505 @@
+{
+  "id": "basics-lect02",
+  "title": "HTML من الألف للياء — المحاضرة التانية",
+  "subtitle": "HyperText Markup Language — الدليل الشامل + مشاهد 3D + ألعاب بالعامية المصرية",
+  "lang": "html",
+  "summary": [
+    "أي ملف HTML5 لازم يبدأ بـ <!DOCTYPE html>، والـ <head> فيه metadata (زي charset=\"UTF-8\" و viewport) والـ <body> فيه المحتوى المرئي.",
+    "العناصر بتتقسم لـ Block (بتاخد السطر كله زي div/p/h1) و Inline (على قد محتواها زي span/a/strong)، بالإضافة لـ Void Elements زي <img> و <input> و <br>.",
+    "الـ id فريد لعنصر واحد، والـ class بيتكرر، و data-* attributes بتخزّن بيانات جاهزة للـ JavaScript؛ وروابط target=\"_blank\" لازم معاها rel=\"noopener\" للأمان.",
+    "الجداول المحترفة بتستخدم caption + thead + tbody + th scope=\"col|row\"، والنماذج (Forms) بتستخدم label for مرتبط بـ id مع HTML5 validation.",
+    "الـ Semantic HTML (header, nav, main, article, aside, footer) بيديك SEO و Accessibility مجاناً؛ والقاعدة الأولى في ARIA: استخدم semantic tag قبل ما تلجأ لـ ARIA."
+  ],
+  "levels": [
+    {
+      "id": "html-1",
+      "num": 1,
+      "title": "ليه HTML وهيكلة أول صفحة",
+      "en": "How Browsers Parse HTML & Document Skeleton",
+      "docs": [
+        {
+          "tab": "رحلة ملف HTML",
+          "heading": "إزاي الـ Browser بيحوّل كود HTML لصفحة مرئية؟",
+          "body": [
+            "لو الموقع عمارة، <bdi>HTML</bdi> هي الخرسانة والطوب — الهيكل اللي كل حاجة بتتبني عليه. <bdi>CSS</bdi> هي الدهان والديكور، و<bdi>JavaScript</bdi> هي الكهربا والأجهزة.",
+            "لما تكتب عنوان موقع، المتصفح بيجيب ملف <bdi>HTML</bdi> من السيرفر، يقراه سطر سطر ويبني منه شجرة اسمها <bdi>DOM Tree</bdi> وبعدها يرسم الصفحة قدامك في أجزاء من الثانية!"
+          ],
+          "callout": {
+            "kind": "analogy",
+            "title": "بطاقة الهوية vs إنت نفسك",
+            "text": "الـ <head> زي بطاقة الهوية بتاعتك — معلومات عن الصفحة (العنوان، الترميز UTF-8، الـ viewport للموبايل، ملفات CSS) مش باينة جوا محتوى الصفحة. أما الـ <body> فهو إنت نفسك — كل اللي الناس بتشوفه!"
+          },
+          "tip": "لو بتعمل موقع بالعربي، لازم تحط meta charset=\"UTF-8\" عشان الحروف العربي تظهر صح، و meta viewport عشان الموقع ميطلعش صغير أوي على الموبايل.",
+          "scene": {
+            "title": "Browser HTML Request → DOM Tree → Render",
+            "nodes": [
+              { "id": "browser", "icon": "browser", "label": "Browser", "sub": "URL Bar", "x": 100, "y": 215 },
+              { "id": "server", "icon": "server", "label": "Web Server", "sub": "index.html", "x": 310, "y": 125 },
+              { "id": "dom", "icon": "dom", "label": "DOM Tree", "sub": "HTML Parser", "x": 450, "y": 285 },
+              { "id": "screen", "icon": "client", "label": "Screen Paint", "sub": "Visible Page", "x": 635, "y": 185 }
+            ],
+            "links": [
+              { "from": "browser", "to": "server", "label": "HTTP" },
+              { "from": "server", "to": "dom", "label": "HTML Bytes" },
+              { "from": "dom", "to": "screen", "label": "Render" }
+            ],
+            "steps": [
+              {
+                "title": "المتصفح يطلب index.html",
+                "say": "الـ <bdi>Browser</bdi> بيبعت <bdi>GET /index.html</bdi> للـ <bdi>Server</bdi> عشان يجيب هيكل الصفحة.",
+                "from": "browser",
+                "to": "server",
+                "tone": "amber",
+                "packet": "GET /index.html",
+                "badge": { "node": "browser", "text": "https://site.dev" },
+                "codeLine": 1,
+                "facts": [["FILE", "index.html"], ["STANDARD", "HTML5"]]
+              },
+              {
+                "title": "قراءة التاجات وبناء الـ DOM",
+                "say": "الـ <bdi>HTML Parser</bdi> بيقرأ <bdi>&lt;!DOCTYPE html&gt;</bdi> و<bdi>&lt;head&gt;</bdi> و<bdi>&lt;body&gt;</bdi> ويحوّلهم لشجرة عناصر <bdi>DOM Tree</bdi>.",
+                "from": "server",
+                "to": "dom",
+                "tone": "blue",
+                "packet": "Parse HTML → DOM",
+                "codeLine": [2, 6],
+                "facts": [["HEAD", "UTF-8 + Viewport"], ["BODY", "Visible Nodes"]],
+                "inspect": {
+                  "summary": "HTTP 200 HTML Document Payload",
+                  "segments": [
+                    { "name": "HTTP Headers", "bytes": 92, "tone": "blue" },
+                    { "name": "<head> Meta", "bytes": 118, "tone": "amber" },
+                    { "name": "<body> Content", "bytes": 64, "tone": "green" }
+                  ],
+                  "layers": [
+                    { "name": "RESPONSE HEADER", "tone": "blue", "fields": [["Content-Type", "text/html; charset=UTF-8"]] },
+                    { "name": "DOCUMENT TREE", "tone": "green", "fields": [["Root", "<!DOCTYPE html> → <html>"], ["Meta", "charset=UTF-8, viewport"], ["Visible", "<h1>أهلاً بيك!</h1>"]] }
+                  ],
+                  "raw": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head><meta charset=\"UTF-8\"><title>أول صفحة</title></head>\n<body><h1>أهلاً بيك في أول صفحة!</h1></body>\n</html>"
+                }
+              },
+              {
+                "title": "رسم الصفحة على الشاشة",
+                "say": "المتصفح بيعرض عناصر الـ <bdi>&lt;body&gt;</bdi> على الشاشة بالاتجاه العربي <bdi>dir=\"rtl\"</bdi> فوراً!",
+                "from": "dom",
+                "to": "screen",
+                "tone": "green",
+                "packet": "Paint Pixels ✓",
+                "focus": "all",
+                "badge": { "node": "screen", "text": "Page Rendered ✓" },
+                "codeLine": 8
+              }
+            ]
+          },
+          "filename": "index.html",
+          "lang": "html",
+          "code": "[[0|<!DOCTYPE html>]]\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  [[1|<meta charset=\"UTF-8\">]]\n  [[2|<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">]]\n  <title>أول صفحة HTML</title>\n</head>\n<body>\n  <h1>أهلاً بيك في أول صفحة!</h1>\n</body>\n</html>",
+          "spots": [
+            { "title": "<!DOCTYPE html>", "say": "أول سطر إجباري بيعلن للـ browser إن الملف HTML5." },
+            { "title": "charset=\"UTF-8\"", "say": "ترميز الحروف العالمي — ضروري عشان العربي ميتحولش لرموز غريبة." },
+            { "title": "meta viewport", "say": "بيظبط عرض الصفحة على الموبايل بدل ما تبان مصغّرة." }
+          ],
+          "preview": "<h1>أهلاً بيك في أول صفحة!</h1>",
+          "previewUrl": "file:///index.html"
+        }
+      ],
+      "stages": [
+        {
+          "id": "h1-slot",
+          "type": "slot",
+          "lang": "html",
+          "prompt": "كمّل أول سطرين أساسيين في أي ملف HTML5 عربي:",
+          "code": "[[0]]\n<html [[1]]=\"ar\" dir=\"[[2]]\">",
+          "tokens": ["<!DOCTYPE html>", "lang", "rtl", "<html5>", "ltr"],
+          "answer": ["<!DOCTYPE html>", "lang", "rtl"],
+          "hint": "إعلان HTML5 + خاصية اللغة + اتجاه اليمين للشمال.",
+          "why": "ملف HTML5 العربي يبدأ بـ <!DOCTYPE html> و lang=\"ar\" dir=\"rtl\"."
+        },
+        {
+          "id": "h1-trace",
+          "type": "trace",
+          "prompt": "الـ Web Server رجّع ملف index.html للمتصفح — إيه المرحلة اللي بتقرأ التاجات وتحوّلها لشجرة عناصر قبل الرسم على الشاشة؟",
+          "from": "server",
+          "answer": "dom",
+          "packet": "HTML Bytes",
+          "history": [{ "from": "browser", "to": "server", "packet": "GET /index.html", "tone": "amber" }],
+          "nodes": [
+            { "id": "browser", "icon": "browser", "label": "Browser", "why": "ده اللي بعت الطلب في الأول." },
+            { "id": "server", "icon": "server", "label": "Web Server", "why": "الملف طالع من هنا دلوقتي — فين المحطة اللي بتبني الشجرة؟" },
+            { "id": "dom", "icon": "dom", "label": "DOM Tree", "why": "عاش! الـ HTML Parser بيبني الـ DOM Tree الأول قبل الرسم." },
+            { "id": "screen", "icon": "client", "label": "Screen Paint", "why": "مش هينفع نرسم على الشاشة قبل ما نفهم التاجات ونبني الـ DOM الأول!" }
+          ],
+          "links": [{ "from": "browser", "to": "server" }, { "from": "server", "to": "dom" }, { "from": "dom", "to": "screen" }],
+          "hint": "المتصفح بيبني «شجرة» للعناصر قبل ما يرسمها.",
+          "why": "الـ DOM Tree بتتبني من كود الـ HTML قبل مرحلة الـ Paint."
+        }
+      ]
+    },
+    {
+      "id": "html-2",
+      "num": 2,
+      "title": "العناصر والـ Block vs Inline والـ Void",
+      "en": "Elements, Block vs Inline & Void Tags",
+      "docs": [
+        {
+          "tab": "تشريح العنصر",
+          "heading": "يعني إيه Element؟ وBlock vs Inline vs Void",
+          "body": [
+            "الـ <bdi>HTML Element</bdi> بيتكون من <bdi>Opening Tag</bdi> + <bdi>Content</bdi> + <bdi>Closing Tag</bdi> — زي ساندويتش! وفيه عناصر «مكتفية بذاتها» مش محتاجة closing tag اسمها <bdi>Void Elements</bdi> زي <bdi>&lt;img&gt;</bdi> و<bdi>&lt;input&gt;</bdi> و<bdi>&lt;br&gt;</bdi> و<bdi>&lt;hr&gt;</bdi> و<bdi>&lt;meta&gt;</bdi>.",
+            "<strong>Block Elements</strong> (<bdi>div, p, h1, section, ul</bdi>) بتاخد عرض السطر كله وتبدأ سطر جديد، أما <strong>Inline Elements</strong> (<bdi>span, a, strong, em, img</bdi>) فبتاخد مساحة محتواها بس وجنب بعض في نفس السطر."
+          ],
+          "callout": {
+            "kind": "analogy",
+            "title": "ساندويتش الـ Element",
+            "text": "العيشة الفوقانية opening tag، الحشو content، والعيشة التحتانية closing tag — والـ <img> زي سندويتش مقفول جاهز (Void Element) مش محتاج عيشة تانية!"
+          },
+          "filename": "elements.html",
+          "lang": "html",
+          "code": "<!-- Block: كل واحد في سطر لوحده -->\n[[0|<p>]]دي فقرة فيها [[1|<strong>كلمة مهمة</strong>]] و [[2|<a href=\"#\">رابط</a>]].</p>\n<!-- Void Element بدون Closing Tag -->\n[[3|<img src=\"pic.jpg\" alt=\"وصف الصورة\">]]",
+          "spots": [
+            { "title": "<p> (Block)", "say": "عنصر Block بياخد السطر كله." },
+            { "title": "<strong> (Inline Semantic)", "say": "بيخلّي الكلام Bold وبيدي أهمية دلالية للـ screen readers (أفضل من <b>)." },
+            { "title": "<a> (Inline)", "say": "رابط بيقعد جنب الكلام في نفس السطر." },
+            { "title": "<img> (Void Element)", "say": "عنصر مكتفي بذاته — غلط تكتب </img>!" }
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "h2-bk",
+          "type": "buckets",
+          "layout": "columns",
+          "prompt": "صنّف كل Tag: Block ولا Inline ولا Void Element؟",
+          "buckets": [
+            { "id": "blk", "label": "Block (السطر كله)" },
+            { "id": "inl", "label": "Inline (قد المحتوى)" },
+            { "id": "void", "label": "Void (بدون قفلة)" }
+          ],
+          "items": [
+            { "t": "<div>", "b": "blk", "why": "div عنصر Block بياخد العرض كله." },
+            { "t": "<span>", "b": "inl", "why": "span عنصر Inline للتحكم في جزء جوا السطر." },
+            { "t": "<img>", "b": "void", "why": "img من أشهر الـ Void Elements بدون closing tag." },
+            { "t": "<p>", "b": "blk", "why": "الفقرة بتبدأ سطر جديد وتاخد العرض كله." },
+            { "t": "<strong>", "b": "inl", "why": "عنصر نصي Inline جوا السطر." },
+            { "t": "<br>", "b": "void", "why": "فاصل سطر Void Element ملوش </br>." }
+          ],
+          "hint": "Block = سطر كامل، Inline = جنب الكلام، Void = ملوش closing tag."
+        },
+        {
+          "id": "h2-bug",
+          "type": "bughunt",
+          "lang": "html",
+          "prompt": "اصطاد الغلطة في كود الـ HTML ده (تاج Void مقفول غلط!):",
+          "code": "[[ok|<p>صورة الكورس:</p>]]\n<img src=\"course.png\" alt=\"كورس الويب\">[[0|</img>]]\n[[ok|<hr>]]",
+          "bugs": [
+            { "why": "الـ <img> عنصر Void Element — ممنوع تكتبله </img> أبداً!" }
+          ],
+          "hint": "بص على نهاية سطر الصورة."
+        }
+      ]
+    },
+    {
+      "id": "html-3",
+      "num": 3,
+      "title": "الـ Attributes والنصوص والروابط والميديا",
+      "en": "Attributes, Data-*, Typography, Links & Media",
+      "docs": [
+        {
+          "tab": "Attributes & Data-*",
+          "heading": "الـ id و class و data-* والفرق بين strong و b",
+          "body": [
+            "الـ <bdi>Attributes</bdi> هي معلومات إضافية بنكتبها جوا الـ <bdi>Opening Tag</bdi> بصيغة <bdi>name=\"value\"</bdi>. أهم قاعدة: الـ <bdi>id</bdi> فريد في الصفحة كلها، والـ <bdi>class</bdi> ينفع يتكرر، و<bdi>data-*</bdi> بتخزّن بيانات جاهزة تقراها بـ <bdi>JavaScript</bdi>!",
+            "وفي النصوص: عندك عناوين من <bdi>&lt;h1&gt;</bdi> (واحد بس في الصفحة!) لحد <bdi>&lt;h6&gt;</bdi>. ودايماً استخدم <bdi>&lt;strong&gt;</bdi> و<bdi>&lt;em&gt;</bdi> (ليهم معنى للـ screen readers) بدل <bdi>&lt;b&gt;</bdi> و<bdi>&lt;i&gt;</bdi>."
+          ],
+          "callout": {
+            "kind": "analogy",
+            "title": "القاعدة الذهبية",
+            "text": "الـ id زي رقم البطاقة القومية — فريد لشخص واحد بس. أما الـ class فزي اسم المدرسة — ناس كتير ممكن يشتركوا فيه!"
+          },
+          "filename": "card-links.html",
+          "lang": "html",
+          "code": "<div class=\"product-card\" [[0|data-price=\"299\"]]\n  <h3>سماعة بلوتوث</h3>\n  <img src=\"hp.jpg\" [[1|alt=\"سماعة سوداء لاسلكية\"]] [[2|loading=\"lazy\"]]\n  <a href=\"https://shop.dev\" target=\"_blank\" [[3|rel=\"noopener\"]]>اطلب الآن</a>\n</div>",
+          "spots": [
+            { "title": "data-price", "say": "Data Attribute بيخزّن السعر جوا الـ HTML عشان JS يقراه بـ element.dataset.price." },
+            { "title": "alt=\"...\"", "say": "إجباري للـ Accessibility والـ SEO وبيظهر لو الصورة محملتش." },
+            { "title": "loading=\"lazy\"", "say": "بيأجل تحميل الصورة لحد ما المستخدم يقرب منها عشان الصفحة تفتح أسرع." },
+            { "title": "rel=\"noopener\"", "say": "حماية أمنية إجبارية مع target=\"_blank\" عشان التاب الجديد ميتحكمش في صفحتك!" }
+          ],
+          "tip": "للفيديو والصوت في HTML5 بنستخدم <video controls poster=\"thumb.jpg\"> و <audio controls> من غير Flash زي زمان!"
+        }
+      ],
+      "stages": [
+        {
+          "id": "h3-patch",
+          "type": "patch",
+          "lang": "html",
+          "prompt": "عدّل الرابط ده في الـ Mini-IDE عشان يفتح في تاب جديد بأمان (target=\"_blank\" و rel=\"noopener\"):",
+          "start": "<a href=\"https://codehub.dev\">افتح الموقع</a>",
+          "chips": ["target=\"_blank\"", "rel=\"noopener\""],
+          "checks": [
+            { "selector": "a[target='_blank']", "label": "إضافة target=\"_blank\"", "fail": "لسه ناقص target=\"_blank\" عشان يفتح في تاب جديد." },
+            { "selector": "a[rel*='noopener']", "label": "إضافة rel=\"noopener\" للأمان", "fail": "مهم جداً تضيف rel=\"noopener\" للأمان مع _blank!" }
+          ],
+          "solution": "<a href=\"https://codehub.dev\" target=\"_blank\" rel=\"noopener\">افتح الموقع</a>",
+          "hint": "اضغط على الأزرار السريعة فوق المحرر لإضافة الـ attributes جوا تاج <a>.",
+          "why": "target=\"_blank\" مع rel=\"noopener\" هي القاعدة الأمنية القياسية للروابط الخارجية."
+        },
+        {
+          "id": "h3-ch",
+          "type": "choice",
+          "prompt": "إيه الفرق الحقيقي بين <strong> و <b> في HTML؟",
+          "options": [
+            { "t": "<strong> ليه معنى دلالي (أهمية للـ screen reader) أما <b> مجرد شكل bold", "why": "بالظبط! دايماً نختار الـ semantic tag." },
+            { "t": "<b> أغمق من <strong> في اللون", "why": "لأ، الاتنين بيظهروا بنفس الـ bold بصرياً — الفرق في المعنى الدلالي." },
+            { "t": "مفيش أي فرق خالص", "why": "لأ فيه فرق مهم جداً للـ Accessibility والـ SEO." }
+          ],
+          "answer": 0,
+          "hint": "افتكر الـ Screen Reader هيقراهم إزاي."
+        }
+      ]
+    },
+    {
+      "id": "html-4",
+      "num": 4,
+      "title": "القوائم والجداول والنماذج (Forms)",
+      "en": "Lists, Accessible Tables & HTML5 Forms",
+      "docs": [
+        {
+          "tab": "القوائم والجداول",
+          "heading": "إمتى ul و ol و dl؟ وإزاي تبني Table احترافي؟",
+          "body": [
+            "استخدم <bdi>&lt;ul&gt;</bdi> لما الترتيب مش مهم (قائمة مشتريات)، و<bdi>&lt;ol&gt;</bdi> لما الترتيب مهم (خطوات وصفة)، و<bdi>&lt;dl&gt;</bdi> للمصطلحات وتعريفاتها (<bdi>&lt;dt&gt;</bdi> و<bdi>&lt;dd&gt;</bdi>).",
+            "وفي الجداول، متكتبش مجرد <bdi>tr/td</bdi> وخلاص! استخدم <bdi>&lt;caption&gt;</bdi> لوصف الجدول، <bdi>&lt;thead&gt;</bdi> و<bdi>&lt;tbody&gt;</bdi>، و<bdi>&lt;th scope=\"col\"&gt;</bdi> عشان الـ <bdi>screen readers</bdi> تفهم إن ده عنوان عمود."
+          ],
+          "filename": "grades-table.html",
+          "lang": "html",
+          "code": "<table>\n  [[0|<caption>درجات الطلاب</caption>]]\n  <thead>\n    <tr><th [[1|scope=\"col\"]]>الطالب</th><th scope=\"col\">HTML</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>أحمد</td><td>98</td></tr>\n  </tbody>\n</table>",
+          "spots": [
+            { "title": "<caption>", "say": "عنوان رسمي بيوصف محتوى الجدول كله." },
+            { "title": "scope=\"col\"", "say": "بيعرّف الـ screen reader إن الخانة دي عنوان للعمود اللي تحتها." }
+          ],
+          "preview": "<table><caption>درجات الطلاب</caption><thead><tr><th>الطالب</th><th>HTML</th></tr></thead><tbody><tr><td>أحمد</td><td>98</td></tr></tbody></table>"
+        },
+        {
+          "tab": "النماذج (HTML5 Forms)",
+          "heading": "رحلة الـ Form Validation والإرسال للسيرفر",
+          "body": [
+            "الـ <bdi>&lt;form&gt;</bdi> هي بوابة إدخال البيانات: لازم تربط كل <bdi>&lt;label for=\"id\"&gt;</bdi> بالـ <bdi>input</bdi> بتاعه، وتستخدم أنواع <bdi>HTML5</bdi> الذكية (<bdi>email, tel, number, date, password</bdi>) مع <bdi>required</bdi> و<bdi>minlength</bdi>.",
+            "بس خد بالك: الـ <bdi>HTML5 Validation</bdi> ممتاز لتجربة المستخدم، لكن <strong>لازم يكون فيه Validation تاني على السيرفر</strong> (<bdi>Defense in Depth</bdi>)!"
+          ],
+          "scene": {
+            "title": "HTML5 Form Validation & POST Submit",
+            "nodes": [
+              { "id": "form", "icon": "browser", "label": "HTML Form", "sub": "input[type=email]", "x": 115, "y": 210 },
+              { "id": "val", "icon": "shield", "label": "HTML5 Check", "sub": "required/pattern", "x": 365, "y": 145 },
+              { "id": "srv", "icon": "server", "label": "Backend API", "sub": "POST /register", "x": 620, "y": 210 }
+            ],
+            "links": [
+              { "from": "form", "to": "val", "label": "Submit" },
+              { "from": "val", "to": "srv", "label": "HTTPS POST" }
+            ],
+            "steps": [
+              {
+                "title": "فحص HTML5 في المتصفح",
+                "say": "لما اليوزر يدوس Submit، المتصفح بيفحص <bdi>required</bdi> و<bdi>type=\"email\"</bdi> و<bdi>minlength</bdi> تلقائياً من غير سطر JS!",
+                "from": "form",
+                "to": "val",
+                "tone": "amber",
+                "packet": "Check Validity",
+                "codeLine": [2, 3],
+                "facts": [["CLIENT CHECK", "required + email"], ["MOBILE UX", "@ keyboard"]]
+              },
+              {
+                "title": "إرسال البيانات بـ POST للسيرفر",
+                "say": "لو البيانات سليمة، المتصفح بيبعت <bdi>POST /api/register</bdi> باستخدام أسماء الـ <bdi>name</bdi> attributes — والسيرفر بيعمل فحص أمني تاني!",
+                "from": "val",
+                "to": "srv",
+                "tone": "green",
+                "packet": "POST /api/register",
+                "lock": true,
+                "focus": "all",
+                "codeLine": 1,
+                "inspect": {
+                  "summary": "Form POST Payload",
+                  "segments": [{ "name": "HTTP Headers", "bytes": 110, "tone": "blue" }, { "name": "Form Body", "bytes": 48, "tone": "green" }],
+                  "layers": [{ "name": "FORM FIELDS (name=...)", "tone": "green", "fields": [["username", "ahmed_dev"], ["email", "ahmed@codehub.dev"]] }],
+                  "raw": "POST /api/register HTTP/1.1\nContent-Type: application/x-www-form-urlencoded\n\nusername=ahmed_dev&email=ahmed%40codehub.dev"
+                }
+              }
+            ]
+          },
+          "filename": "register.html",
+          "lang": "html",
+          "code": "<form action=\"/api/register\" method=\"POST\">\n  <label for=\"em\">الإيميل:</label>\n  <input type=\"email\" id=\"em\" name=\"email\" required>\n  <button type=\"submit\">سجّل الآن</button>\n</form>"
+        }
+      ],
+      "stages": [
+        {
+          "id": "h4-match",
+          "type": "match",
+          "prompt": "وصّل كل نوع قائمة أو Input بوظيفته الصح:",
+          "pairs": [
+            ["<ul>", "قائمة غير مرتبة (نقط)"],
+            ["<ol>", "قائمة مرتبة (أرقام لخطوات)"],
+            ["<dl>", "قائمة مصطلحات وتعريفاتها"],
+            ["type=\"email\"", "بيتحقق من صيغة الإيميل ويظهر @ على الموبايل"]
+          ],
+          "hint": "u = unordered، o = ordered، d = description."
+        },
+        {
+          "id": "h4-ord",
+          "type": "order",
+          "prompt": "رتّب خطوات إرسال HTML Form احترافي من كتابة المستخدم لحد الحفظ:",
+          "items": [
+            "المستخدم يملا الحقول المرتبطة بـ <label for>",
+            "المتصفح ينفّذ HTML5 Validation (required / type)",
+            "المتصفح يبعت البيانات في HTTP POST Request بالـ name attributes",
+            "السيرفر يعيد التحقق أمنياً (Defense in Depth) ويحفظ البيانات"
+          ],
+          "hint": "كتابة ← فحص متصفح ← إرسال ← فحص سيرفر.",
+          "why": "الـ Client Validation للسرعة والـ UX، والـ Server Validation للأمان الحقيقي."
+        }
+      ]
+    },
+    {
+      "id": "html-5",
+      "num": 5,
+      "title": "Semantic HTML والوصولية (Accessibility)",
+      "en": "Semantic Landmarks, details/summary & ARIA",
+      "docs": [
+        {
+          "tab": "Semantic & a11y",
+          "heading": "ليه Semantic HTML والـ Accessibility مهمين جداً؟",
+          "body": [
+            "الصفحة اللي كلها <bdi>&lt;div&gt;</bdi> زي كتاب من غير فهرس! لما تستخدم <bdi>&lt;header&gt;</bdi> و<bdi>&lt;nav&gt;</bdi> و<bdi>&lt;main&gt;</bdi> و<bdi>&lt;article&gt;</bdi> و<bdi>&lt;aside&gt;</bdi> و<bdi>&lt;footer&gt;</bdi> بتكسب 3 حاجات: <bdi>SEO</bdi> أقوى على جوجل، تنقّل سهل للـ <bdi>Screen Readers</bdi>، وكود أسهل في الصيانة.",
+            "وعندك عناصر ذكية جاهزة من غير JavaScript زي <bdi>&lt;details&gt;</bdi> و<bdi>&lt;summary&gt;</bdi> لعمل Accordion! والقاعدة الذهبية في <bdi>ARIA</bdi>: <strong>لو تقدر تستخدم Semantic HTML Tag (زي &lt;button&gt;)، متستخدمش ARIA (زي div role=\"button\")!</strong> نستخدم <bdi>aria-label</bdi> بس لما ميكونش فيه نص مرئي (زي زرار بأيقونة بس)."
+          ],
+          "callout": {
+            "kind": "tip",
+            "title": "القاعدة الأولى في ARIA",
+            "text": "استخدم <button> بدل <div role=\"button\">! الـ Semantic Tag بيديك الكيبورد والفوكس والـ Accessibility مجاناً."
+          },
+          "filename": "semantic-page.html",
+          "lang": "html",
+          "code": "<a href=\"#main-content\" class=\"skip-link\">اذهب للمحتوى</a>\n<header><h1>مدونة كودهاب</h1><nav>...</nav></header>\n<main id=\"main-content\">\n  <article><h2>مقال اليوم</h2></article>\n  <details><summary>سؤال شائع</summary><p>الإجابة هنا!</p></details>\n</main>\n<footer><button [[0|aria-label=\"إغلاق\"]]>×</button></footer>",
+          "spots": [
+            { "title": "aria-label", "say": "بيوصف الزرار للـ screen reader لما يكون فيه أيقونة بس بدون نص." }
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "h5-wire",
+          "type": "buckets",
+          "layout": "wireframe",
+          "prompt": "ابني الهيكل الـ Semantic الكامل لصفحة ويب احترافية — اسحب كل عنصر لمكانه الصح:",
+          "buckets": [
+            { "id": "header", "area": "header", "label": "<header>" },
+            { "id": "nav", "area": "nav", "label": "<nav>" },
+            { "id": "main", "area": "main", "label": "<main>" },
+            { "id": "aside", "area": "aside", "label": "<aside>" },
+            { "id": "footer", "area": "footer", "label": "<footer>" }
+          ],
+          "items": [
+            { "t": "اللوجو واسم الموقع", "b": "header", "why": "رأس الصفحة مكانه جوا <header>." },
+            { "t": "قائمة الروابط الرئيسية", "b": "nav", "why": "التنقل الرئيسي مكانه <nav>." },
+            { "t": "المقالات والمحتوى الأساسي", "b": "main", "why": "المحتوى الفريد للصفحة جوا <main>." },
+            { "t": "مقالات ذات صلة (Sidebar)", "b": "aside", "why": "المحتوى الجانبي مكانه <aside>." },
+            { "t": "حقوق النشر والتواصل", "b": "footer", "why": "تذييل الصفحة مكانه <footer>." }
+          ],
+          "hint": "فوق: header + nav، في النص: main + aside، وتحت: footer."
+        },
+        {
+          "id": "h5-bug",
+          "type": "bughunt",
+          "lang": "html",
+          "prompt": "في غلطة Accessibility شائعة في الزرار ده (زرار بأيقونة بس بدون وصف + div بدل button!) — اصطاد الغلطة:",
+          "code": "[[ok|<nav><a href=\"/\">الرئيسية</a></nav>]]\n[[0|<div onclick=\"closeMenu()\">×</div>]]",
+          "bugs": [
+            { "why": "استخدم <button aria-label=\"إغلاق القائمة\"> بدل <div>! الـ div مش بيشتغل بالكيبورد ومالوش دور دلالي للـ screen reader." }
+          ],
+          "hint": "مين العنصر اللي المفروض يتداس عليه؟"
+        }
+      ]
+    },
+    {
+      "id": "html-boss",
+      "num": 6,
+      "title": "الاختبار الشامل — HTML Knowledge Check",
+      "en": "Final Boss Exam (3 Hearts)",
+      "boss": true,
+      "stages": [
+        {
+          "id": "hb-1",
+          "type": "choice",
+          "prompt": "إيه أول سطر لازم يكون في أي ملف HTML5؟",
+          "options": [
+            { "t": "<!DOCTYPE html>", "why": "عاش! ده الإعلان الرسمي لمعيار HTML5." },
+            { "t": "<html5>", "why": "مفيش تاج اسمه html5 — بنكتب <!DOCTYPE html>." },
+            { "t": "<meta html=\"5\">", "why": "لأ، إعلان النوع هو <!DOCTYPE html>." }
+          ],
+          "answer": 0,
+          "hint": "بيبدأ بعلامة تعجب !"
+        },
+        {
+          "id": "hb-2",
+          "type": "choice",
+          "prompt": "إيه الفرق بين id و class؟",
+          "options": [
+            { "t": "الـ id فريد لعنصر واحد بس، أما الـ class ينفع يتكرر على أكتر من عنصر", "why": "صح الصح! رقم البطاقة vs اسم المدرسة." },
+            { "t": "الـ class فريد والـ id بيتكرر", "why": "العكس تماماً!" },
+            { "t": "الـ id للـ CSS بس والـ class للـ JS بس", "why": "الاتنين بيشتغلوا في CSS و JS عادي." }
+          ],
+          "answer": 0,
+          "hint": "افتكر رقم البطاقة."
+        },
+        {
+          "id": "hb-3",
+          "type": "choice",
+          "prompt": "ليه الـ alt attribute إجباري في تاج <img>؟",
+          "options": [
+            { "t": "بيغيّر حجم الصورة تلقائياً", "why": "لأ، width و height للحجم." },
+            { "t": "عشان الـ screen readers والـ SEO وبيظهر لو الصورة محملتش", "why": "معلّم! ثلاث فوائد أساسية في attribute واحد." },
+            { "t": "بيسرّع تحميل الصورة", "why": "loading=\"lazy\" هو اللي بيسرّع، أما alt فللوصف والوصولية." }
+          ],
+          "answer": 1,
+          "hint": "فكّر في المكفوفين وجوجل ولو النت فصل."
+        },
+        {
+          "id": "hb-4",
+          "type": "choice",
+          "prompt": "إمتى بنستخدم ARIA attributes زي aria-label؟",
+          "options": [
+            { "t": "بدل كل Semantic HTML tags", "why": "غلط! القاعدة الأولى: Semantic HTML أولاً." },
+            { "t": "بس لما الـ Semantic HTML مش كافي (زي زرار بأيقونة بدون نص)", "why": "عاش يا بطل! إجابة نموذجية ١٠٠٪." },
+            { "t": "عشان نلوّن الزراير", "why": "ARIA للـ Accessibility بس مش للألوان." }
+          ],
+          "answer": 1,
+          "hint": "القاعدة الأولى في ARIA."
+        },
+        {
+          "id": "hb-5",
+          "type": "choice",
+          "prompt": "إيه فايدة <details> و <summary> في HTML5؟",
+          "options": [
+            { "t": "عمل Accordion قابل للفتح والقفل من غير JavaScript", "why": "بالظبط! عناصر تفاعلية ذكية جاهزة في HTML5." },
+            { "t": "إنشاء جدول بيانات", "why": "الجداول بتتعمل بـ <table>." },
+            { "t": "إضافة فيديو للصفحة", "why": "الفيديو بيتعمل بـ <video>." }
+          ],
+          "answer": 0,
+          "hint": "تستخدم للأسئلة الشائعة اللي بتتفتح وتتقفل."
+        }
+      ]
+    }
+  ],
+  "recall": [
+    { "q": "إيه أول سطر في أي ملف HTML5؟", "a": "<!DOCTYPE html> — يعلن للـ browser إن الملف HTML5." },
+    { "q": "إيه الفرق بين <head> و <body>؟", "a": "الـ <head> للـ metadata (UTF-8, viewport, title, CSS)، والـ <body> للمحتوى المرئي." },
+    { "q": "إيه الفرق بين Block و Inline elements؟", "a": "Block بياخد العرض كله ويبدأ سطر جديد (div, p, h1)؛ Inline قد محتواه بس (span, a, strong)." },
+    { "q": "اذكر 4 Void Elements.", "a": "<img> و <input> و <br> و <hr> و <meta> و <link>." },
+    { "q": "إيه الفرق بين id و class؟", "a": "الـ id فريد لعنصر واحد، والـ class ينفع يتكرر." },
+    { "q": "ليه بنضيف rel=\"noopener\" مع target=\"_blank\"؟", "a": "لمنع الصفحة الجديدة من التحكم في الصفحة الأصلية (حماية أمنية)." },
+    { "q": "إيه الفرق بين <strong> و <b>؟", "a": "<strong> ليه معنى دلالي للـ screen readers، أما <b> فمجرد شكل bold." },
+    { "q": "إيه القاعدة الأولى في ARIA؟", "a": "لو تقدر تستخدم Semantic HTML Tag (زي <button>)، متستخدمش ARIA (<div role=\"button\">)." }
+  ]
+}

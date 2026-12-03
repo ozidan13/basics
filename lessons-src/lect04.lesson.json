@@ -1,0 +1,471 @@
+{
+  "id": "basics-lect04",
+  "title": "JavaScript من الألف للياء — المحاضرة الرابعة",
+  "subtitle": "Variables, Logic, Loops, Functions, Arrays, Objects, DOM & Events — شرح 3D + ألعاب",
+  "lang": "js",
+  "summary": [
+    "استخدم const كافتراضي و let لما القيمة تتغير وتجنب var القديمة؛ والفرق: null فاضي عن قصد أما undefined فمتغير لسه متعطاش قيمة.",
+    "دايماً استخدم === (Strict Equality: قيمة + نوع) بدل == عشان 5 == \"5\" بترجع true وتعمل Bugs خطيرة!",
+    "الـ Arrow Functions اختصار عصري للـ Functions، و map / filter / reduce على Arrays of Objects هي القوة الخارقة في أي تطبيق حقيقي.",
+    "الـ DOM هو خريطة عناصر الصفحة؛ استخدم querySelector و classList بدل تعديل الـ style المباشر عشان كودك يفضل نضيف.",
+    "الـ Events مع addEventListener هي قلب التفاعل في الويب: لما المستخدم يعمل Action (click / input / submit) بتتنفذ الـ Callback Function وتحدّث الـ DOM."
+  ],
+  "levels": [
+    {
+      "id": "js-1",
+      "num": 1,
+      "title": "ليه JS والـ Variables والـ Operators",
+      "en": "Variables (let/const), Data Types & === vs ==",
+      "docs": [
+        {
+          "tab": "المتغيرات وأنواع البيانات",
+          "heading": "let vs const vs var و null vs undefined و ===",
+          "body": [
+            "لو <bdi>HTML</bdi> هيكل العربية و<bdi>CSS</bdi> الدهان، فـ <bdi>JavaScript</bdi> هي الموتور والكهربا! والأفضل دايماً ربطها بملف خارجي <bdi>&lt;script src=\"app.js\"&gt;</bdi>.",
+            "استخدم <bdi>const</bdi> كافتراضي لأي قيمة ثابتة، و<bdi>let</bdi> لو القيمة هتتغير، وابعد عن <bdi>var</bdi> القديمة. وفي المقارنة، <strong>استخدم <bdi>===</bdi> دايماً</strong> لأنها بتقارن القيمة والنوع مع بعض، عكس <bdi>==</bdi> اللي بتقولك <bdi>5 == \"5\"</bdi> صح وده خطير!"
+          ],
+          "callout": {
+            "kind": "analogy",
+            "title": "تشبيه الصندوق",
+            "text": "let = صندوق تقدر تبدّل اللي جواه. const = صندوق مقفول مبيتغيرش. null = صندوق فاضي عن قصد. undefined = صندوق نسيت تحط فيه حاجة!"
+          },
+          "filename": "basics.js",
+          "lang": "js",
+          "code": "const [[0|course]] = \"JavaScript\";\nlet [[1|score]] = 80;\nscore = 95;\nconsole.log(`النتيجة: ${score}`);\nconsole.log(5 [[2|===]] \"5\"); // false (قيمة + نوع)\nconsole.log(5 == \"5\");  // true (خطير!)",
+          "spots": [
+            { "title": "const", "say": "ثابت — محاولة إعادة تعيينه بتعمل TypeError." },
+            { "title": "let", "say": "متغير مرن ينفع تعدّل قيمته بأمان." },
+            { "title": "=== (Strict Equality)", "say": "بتقارن القيمة والنوع مع بعض — القاعدة الذهبية في JS!" }
+          ],
+          "console": ["النتيجة: 95", "false", "true"]
+        }
+      ],
+      "stages": [
+        {
+          "id": "j1-ch",
+          "type": "choice",
+          "lang": "js",
+          "prompt": "إيه ناتج 5 === \"5\" في JavaScript؟",
+          "code": "console.log(5 === \"5\");",
+          "options": [
+            { "t": "false", "why": "عاش! لأن === بتقارن القيمة والنوع — 5 Number و \"5\" String." },
+            { "t": "true", "why": "ده ناتج == مش ===! علامة === صارمة في النوع." },
+            { "t": "Error", "why": "المقارنة بترجع Boolean (true أو false) مش Error." }
+          ],
+          "answer": 0,
+          "hint": "واحد رقم والتاني نص، و=== بتدقّق في النوع!"
+        },
+        {
+          "id": "j1-match",
+          "type": "match",
+          "prompt": "وصّل كل كلمة أو نوع في JS بمعناه الصح:",
+          "pairs": [
+            ["const", "ثابت قيمته مش بتتغير بعد التعريف"],
+            ["let", "متغير ينفع نغيّر قيمته"],
+            ["null", "قيمة فاضية عن قصد"],
+            ["undefined", "متغير اتعرّف ولسه متعطاش قيمة"]
+          ],
+          "hint": "افتكر تشبيه الصندوق!"
+        }
+      ]
+    },
+    {
+      "id": "js-2",
+      "num": 2,
+      "title": "الشروط (Conditionals) والحلقات (Loops)",
+      "en": "if/else, Ternary, switch, for, while & for...of",
+      "docs": [
+        {
+          "tab": "الشروط والحلقات",
+          "heading": "إشارة المرور (if/switch) والتكرار (for / while / for...of)",
+          "body": [
+            "الشروط بـ <bdi>if / else if / else</bdi> زي إشارة المرور، وللحالات السريعة البسيطة استخدم <bdi>Ternary</bdi> (<bdi>age >= 18 ? \"بالغ\" : \"قاصر\"</bdi>)، ولما تقارن قيمة واحدة بـ 5 حالات أو أكتر استخدم <bdi>switch</bdi> (ومتنساش <bdi>break</bdi>!).",
+            "وفي التكرار: <bdi>for</bdi> لما تعرف عدد المرات، <bdi>while</bdi> طول ما الشرط صح، و<strong><bdi>for...of</bdi></strong> هو الأنظف والأكتر استخداماً للف على عناصر أي <bdi>Array</bdi>!"
+          ],
+          "callout": {
+            "kind": "analogy",
+            "title": "إشارة المرور + الطابور",
+            "text": "if/else = إشارة مرور (لو أخضر امشي، وإلا اقف). for...of = لف على كل عنصر في الليستة واحد واحد من غير وجع دماغ العداد i!"
+          },
+          "filename": "loops.js",
+          "lang": "js",
+          "code": "const grade = 88;\nconst status = [[0|grade >= 60 ? \"ناجح\" : \"حاول تاني\"]];\nconst skills = [\"HTML\", \"CSS\", \"JS\"];\nfor (const s [[1|of]] skills) {\n  console.log(`مهارة: ${s}`);\n}",
+          "spots": [
+            { "title": "Ternary Operator", "say": "اختصار شيك لـ if/else في سطر واحد: شرط ? صح : غلط." },
+            { "title": "for...of", "say": "بيلف مباشرة على قيم الـ Array بأبسط وأوضح شكل." }
+          ],
+          "console": ["مهارة: HTML", "مهارة: CSS", "مهارة: JS"]
+        }
+      ],
+      "stages": [
+        {
+          "id": "j2-slot",
+          "type": "slot",
+          "lang": "js",
+          "prompt": "كمّل الـ Ternary Operator عشان يرجّع \"ناجح\" لو الدرجة >= 60 وإلا \"راسب\":",
+          "code": "const res = grade >= 60 [[0]] \"ناجح\" [[1]] \"راسب\";",
+          "tokens": ["?", ":", "&&", "||"],
+          "answer": ["?", ":"],
+          "hint": "شرط ? لو صح : لو غلط.",
+          "why": "صيغة الـ Ternary الثابتة هي condition ? trueVal : falseVal."
+        },
+        {
+          "id": "j2-bug",
+          "type": "bughunt",
+          "lang": "js",
+          "prompt": "الـ while loop دي هتعمل Infinite Loop وتهنّج المتصفح! اصطاد سبب المشكلة:",
+          "code": "let count = 3;\nwhile ([[ok|count > 0]]) {\n  console.log(count);\n  [[0|count++;]]\n}",
+          "bugs": [
+            { "why": "count++ بتزوّد العدد (3, 4, 5...) فالشرط count > 0 عمره ما هيبقى false! لازم تكتب count-- عشان ينزل للصفر ويقف." }
+          ],
+          "hint": "العداد بيزيد ولا بيقل؟"
+        }
+      ]
+    },
+    {
+      "id": "js-3",
+      "num": 3,
+      "title": "الـ Functions و Arrow Functions",
+      "en": "Reusable Functions, Parameters, Return & Call Stack",
+      "docs": [
+        {
+          "tab": "الـ Functions والخلاط",
+          "heading": "إزاي الـ Function بتشتغل والفرق مع Arrow Functions؟",
+          "body": [
+            "الـ <bdi>Function</bdi> هي علبة كود بتكتبها مرة وتناديها في أي مكان بمدخلات (<bdi>Parameters</bdi>) وترجعلك نتيجة بـ <bdi>return</bdi>.",
+            "في الشغل الحديث بنستخدم <strong>Arrow Functions</strong> في 90% من الوقت: لو سطر واحد بنكتبها من غير <bdi>{}</bdi> ولا <bdi>return</bdi> (زي <bdi>const double = n => n * 2</bdi>)."
+          ],
+          "callout": {
+            "kind": "analogy",
+            "title": "تشبيه الخلاط",
+            "text": "الـ Function زي الخلاط: بتحط فيه فاكهة (parameters) ← يضربها ويطلّعلك عصير (return). كل مرة تحتاج عصير بتشغّله، مش بتشتري خلاط جديد!"
+          },
+          "scene": {
+            "title": "JavaScript Function Call & Return Flow",
+            "nodes": [
+              { "id": "main", "icon": "client", "label": "Caller Code", "sub": "calcTotal(100, 2)", "x": 115, "y": 215 },
+              { "id": "stack", "icon": "worker", "label": "Call Stack", "sub": "calcTotal() Frame", "x": 370, "y": 140 },
+              { "id": "out", "icon": "dom", "label": "Return Value", "sub": "200 → Console", "x": 625, "y": 215 }
+            ],
+            "steps": [
+              {
+                "title": "استدعاء الدالة وتمرير الـ Arguments",
+                "say": "لما ننادي <bdi>calcTotal(100, 2)</bdi>، القيم بتدخل الـ <bdi>Call Stack</bdi> في الـ parameters <bdi>price</bdi> و<bdi>qty</bdi>.",
+                "from": "main",
+                "to": "stack",
+                "tone": "amber",
+                "packet": "calcTotal(100, 2)",
+                "codeLine": 2,
+                "facts": [["PARAM 1", "price = 100"], ["PARAM 2", "qty = 2"]]
+              },
+              {
+                "title": "حساب الناتج وإرجاعه بـ return",
+                "say": "الدالة بتحسب <bdi>100 * 2</bdi> وترجّع <bdi>200</bdi> لمكان الاستدعاء ويطبع في الـ <bdi>Console</bdi>.",
+                "from": "stack",
+                "to": "out",
+                "tone": "green",
+                "packet": "return 200",
+                "focus": "all",
+                "codeLine": 1,
+                "facts": [["RETURN", "200"], ["STACK", "Frame Popped ✓"]]
+              }
+            ]
+          },
+          "filename": "functions.js",
+          "lang": "js",
+          "code": "const calcTotal = (price, qty = 1) => price * qty;\nconst bill = calcTotal(100, 2);\nconsole.log(bill);",
+          "console": ["200"]
+        }
+      ],
+      "stages": [
+        {
+          "id": "j3-patch",
+          "type": "patch",
+          "lang": "js",
+          "prompt": "حوّل الدالة دي لـ Arrow Function اسمها double بتضرب n في 2 وترجع الناتج:",
+          "start": "const double = ",
+          "chips": ["(n) =>", "n * 2;"],
+          "checks": [
+            { "regex": "const\\s+double\\s*=\\s*\\(?n\\)?\\s*=>", "label": "Arrow Function syntax (=>)", "fail": "استخدم صيغة الـ Arrow Function: (n) => ..." },
+            { "regex": "n\\s*\\*\\s*2", "label": "ضرب n * 2", "fail": "لسه ناقص ضرب n * 2!" }
+          ],
+          "solution": "const double = (n) => n * 2;",
+          "hint": "const double = (n) => n * 2;",
+          "why": "Arrow Function لسطر واحد بتعمل return تلقائي من غير أقواس {}."
+        },
+        {
+          "id": "j3-ch",
+          "type": "choice",
+          "lang": "js",
+          "prompt": "لو استدعينا calcTotal(50) من غير ما نبعت qty، هتطبع كام؟",
+          "code": "const calcTotal = (price, qty = 1) => price * qty;\nconsole.log(calcTotal(50));",
+          "options": [
+            { "t": "50", "why": "عاش! لأن qty = 1 قيمة افتراضية (Default Parameter) فحسب 50 × 1." },
+            { "t": "NaN", "why": "كانت هتبقى NaN لو مكنش فيه default value (= 1)." },
+            { "t": "0", "why": "القيمة الافتراضية 1 مش 0." }
+          ],
+          "answer": 0,
+          "hint": "بص على qty = 1 في تعريف الـ parameter."
+        }
+      ]
+    },
+    {
+      "id": "js-4",
+      "num": 4,
+      "title": "Arrays (map/filter/reduce) و Objects",
+      "en": "Array Methods, Objects, Destructuring & Arrays of Objects",
+      "docs": [
+        {
+          "tab": "القوى الخارقة في JS",
+          "heading": "map و filter و reduce + Objects & Destructuring",
+          "body": [
+            "الـ <bdi>Array</bdi> بيبدأ الـ <bdi>index</bdi> بتاعه من <strong>0</strong>! وأقوى 3 دوال في الشغل اليومي: <bdi>map</bdi> (تحوّل كل عنصر لـ Array جديد بنفس الطول)، <bdi>filter</bdi> (تصفّي العناصر حسب شرط)، و<bdi>reduce</bdi> (تجمع كل العناصر في قيمة واحدة).",
+            "والـ <bdi>Object</bdi> زي بطاقة الهوية (<bdi>key: value</bdi>)، والـ <bdi>Destructuring</bdi> (<bdi>const { name, grade } = student</bdi>) بيطلّعلك الخصائص في سطر واحد! وفي التطبيقات الحقيقية البيانات بتيجي دايماً كـ <strong>Array of Objects</strong>."
+          ],
+          "callout": {
+            "kind": "analogy",
+            "title": "الكراسات والتفاح والجمع",
+            "text": "map = تختم كل كراسة في الدرج. filter = تنقّي التفاح بس من سلة الفاكهة. reduce = تجمع الفواتير كلها في رقم إجمالي واحد!"
+          },
+          "filename": "arrays-objects.js",
+          "lang": "js",
+          "code": "const students = [\n  { name: \"أحمد\", grade: 92 },\n  { name: \"علي\", grade: 70 },\n  { name: \"ياسمين\", grade: 95 }\n];\nconst top = students.[[0|filter]](s => s.grade >= 85).[[1|map]](s => s.name);\nconst [[2|{ name }]] = students[0];\nconsole.log(top, name);",
+          "spots": [
+            { "title": ".filter()", "say": "بيطلّع الطلاب اللي درجتهم >= 85 بس (أحمد وياسمين)." },
+            { "title": ".map()", "say": "بيحوّل كل Object لاسمه بس: [\"أحمد\", \"ياسمين\"]." },
+            { "title": "Destructuring { name }", "say": "استخراج خاصية name مباشرة من أول طالب في سطر واحد." }
+          ],
+          "console": ["['أحمد', 'ياسمين'] أحمد"]
+        }
+      ],
+      "stages": [
+        {
+          "id": "j4-bk",
+          "type": "buckets",
+          "layout": "columns",
+          "prompt": "اختار الدالة الصح لكل مهمة على قائمة منتجات:",
+          "buckets": [
+            { "id": "map", "label": "map (تحويل)" },
+            { "id": "filter", "label": "filter (تصفية)" },
+            { "id": "reduce", "label": "reduce (تجميع)" }
+          ],
+          "items": [
+            { "t": "إضافة ضريبة 14% على سعر كل منتج", "b": "map", "why": "تحويل كل عنصر لعنصر جديد = map." },
+            { "t": "عرض المنتجات المتاحة في المخزن فقط", "b": "filter", "why": "اختيار عناصر بشرط معين = filter." },
+            { "t": "حساب إجمالي سعر سلة المشتريات كلها", "b": "reduce", "why": "تجميع القائمة في رقم واحد = reduce." },
+            { "t": "استخراج أسماء المنتجات فقط من Objects", "b": "map", "why": "تحويل كل Object لاسم = map." }
+          ],
+          "hint": "تحويل الكل = map، اختيار بشروط = filter، رقم واحد إجمالي = reduce."
+        },
+        {
+          "id": "j4-ch",
+          "type": "choice",
+          "lang": "js",
+          "prompt": "إيه ناتج الكود ده؟",
+          "code": "const nums = [2, 5, 8];\nconst out = nums.filter(n => n > 4).map(n => n * 2);\nconsole.log(out);",
+          "options": [
+            { "t": "[10, 16]", "why": "عاش! الـ filter اختار [5, 8] والـ map ضربهم في 2 فطلعوا [10, 16]." },
+            { "t": "[4, 10, 16]", "why": "الرقم 2 اتشال في الـ filter لأنه مش أكبر من 4!" },
+            { "t": "[5, 8]", "why": "نسيت خطوة الـ map اللي ضربت في 2." }
+          ],
+          "answer": 0,
+          "hint": "نفّذ filter الأول وبعدين map على النتيجة."
+        }
+      ]
+    },
+    {
+      "id": "js-5",
+      "num": 5,
+      "title": "DOM Manipulation و Events",
+      "en": "DOM Tree, classList & addEventListener Lifecycle",
+      "docs": [
+        {
+          "tab": "رحلة الـ DOM Event",
+          "heading": "إزاي JavaScript بتسمع للضغطات وتحدّث الصفحة حياً؟",
+          "body": [
+            "الـ <bdi>DOM (Document Object Model)</bdi> هو خريطة لكل عناصر الـ HTML في الصفحة. بتقدر تمسك أي عنصر بـ <bdi>document.querySelector</bdi> أو <bdi>getElementById</bdi> وتغيّر نصه بـ <bdi>textContent</bdi> وتتحكم في شكله بـ <strong><bdi>classList.add/toggle</bdi></strong> (أنضف بكتير من <bdi>.style</bdi> المباشر!).",
+            "وقلب التفاعل هو <bdi>addEventListener(\"click\", callback)</bdi> — أول ما اليوزر يضغط زرار أو يكتب في Input، المتصفح بينادي الـ <bdi>Callback Function</bdi> بتاعتك عشان تحدّث الـ <bdi>DOM</bdi> فوراً!"
+          ],
+          "callout": {
+            "kind": "analogy",
+            "title": "تشبيه جرس الباب",
+            "text": "الـ Event زي جرس الباب: لما حد يدوس الجرس (click) ← إنت بتفتح الباب (callback function). وتقدر تركّب جرس على أي عنصر بـ addEventListener!"
+          },
+          "scene": {
+            "title": "Browser DOM Event Lifecycle",
+            "nodes": [
+              { "id": "user", "icon": "client", "label": "User Action", "sub": "Click Button", "x": 100, "y": 215 },
+              { "id": "ev", "icon": "queue", "label": "Event Listener", "sub": "addEventListener", "x": 300, "y": 135 },
+              { "id": "js", "icon": "worker", "label": "JS Handler", "sub": "count++; update()", "x": 470, "y": 280 },
+              { "id": "dom", "icon": "dom", "label": "DOM Update", "sub": "textContent & classList", "x": 635, "y": 175 }
+            ],
+            "links": [
+              { "from": "user", "to": "ev", "label": "click" },
+              { "from": "ev", "to": "js", "label": "Callback" },
+              { "from": "js", "to": "dom", "label": "Mutate" }
+            ],
+            "steps": [
+              {
+                "title": "١. المستخدم يدوس على الزرار",
+                "say": "المتصفح بيلقط حدث <bdi>click</bdi> على <bdi>#btn</bdi> ويبعته للـ <bdi>Event Listener</bdi> المسجّل عليه.",
+                "from": "user",
+                "to": "ev",
+                "tone": "amber",
+                "packet": "Event: click",
+                "codeLine": 3,
+                "facts": [["TARGET", "#btn"], ["EVENT", "click"]]
+              },
+              {
+                "title": "٢. تشغيل الـ Callback Function",
+                "say": "الـ <bdi>Listener</bdi> بيشغّل دالة <bdi>JS</bdi> اللي بتزوّد العداد <bdi>count++</bdi> وتجهّز النص الجديد.",
+                "from": "ev",
+                "to": "js",
+                "tone": "blue",
+                "packet": "Run Callback()",
+                "codeLine": 4,
+                "inspect": {
+                  "summary": "DOM Click Event Object",
+                  "segments": [{ "name": "Event Type", "bytes": 16, "tone": "amber" }, { "name": "Target Node", "bytes": 24, "tone": "blue" }, { "name": "DOM Mutation", "bytes": 32, "tone": "green" }],
+                  "layers": [
+                    { "name": "EVENT", "tone": "amber", "fields": [["type", "\"click\""], ["target", "button#btn"]] },
+                    { "name": "DOM MUTATION", "tone": "green", "fields": [["textContent", "\"الضغطات: 1\""], ["classList", ".toggle('active')"]] }
+                  ],
+                  "raw": "btn.addEventListener('click', () => {\n  count++;\n  counter.textContent = `الضغطات: ${count}`;\n});"
+                }
+              },
+              {
+                "title": "٣. تحديث الـ DOM والشاشة فوراً",
+                "say": "الـ <bdi>JS</bdi> بتعدّل <bdi>counter.textContent</bdi> و<bdi>classList</bdi>، فالشاشة تتحدث حياً من غير Reload!",
+                "from": "js",
+                "to": "dom",
+                "tone": "green",
+                "packet": "UI Updated ✓",
+                "focus": "all",
+                "badge": { "node": "dom", "text": "الضغطات: 1 ✓" },
+                "codeLine": [5, 6]
+              }
+            ]
+          },
+          "filename": "events.js",
+          "lang": "js",
+          "code": "const btn = document.getElementById(\"btn\");\nconst counter = document.getElementById(\"counter\");\nlet count = 0;\nbtn.addEventListener(\"click\", () => {\n  count++;\n  counter.textContent = `الضغطات: ${count}`;\n  btn.classList.toggle(\"active\");\n});"
+        }
+      ],
+      "stages": [
+        {
+          "id": "j5-trace",
+          "type": "trace",
+          "prompt": "المستخدم داس على الزرار والـ Event Listener استلم الضغطة وشغّل الـ JS Handler — فين آخر محطة بتتعدل عشان الرقم الجديد يظهر للمستخدم؟",
+          "from": "js",
+          "answer": "dom",
+          "packet": "textContent = 1",
+          "history": [
+            { "from": "user", "to": "ev", "packet": "click", "tone": "amber" },
+            { "from": "ev", "to": "js", "packet": "callback()", "tone": "blue" }
+          ],
+          "nodes": [
+            { "id": "user", "icon": "client", "label": "User Click", "why": "الضغطة حصلت خلاص في الأول." },
+            { "id": "ev", "icon": "queue", "label": "Event Listener", "why": "الـ Listener سلّم الكود للـ Handler خلاص." },
+            { "id": "js", "icon": "worker", "label": "JS Handler", "why": "الكود واقف هنا دلوقتي — فين المحطة اللي بتغيّر الصفحة؟" },
+            { "id": "dom", "icon": "dom", "label": "DOM Update", "why": "عاش! تعديل الـ DOM (textContent / classList) هو اللي بيحدّث الصفحة حياً." }
+          ],
+          "links": [{ "from": "user", "to": "ev" }, { "from": "ev", "to": "js" }, { "from": "js", "to": "dom" }],
+          "hint": "مين «خريطة الصفحة» اللي JS بتعدّلها؟",
+          "why": "الـ JS Handler بيحدّث الـ DOM عشان النتيجة تظهر على الشاشة."
+        },
+        {
+          "id": "j5-ord",
+          "type": "order",
+          "prompt": "رتّب خطوات إضافة مهمة جديدة في تطبيق Todo List بـ JavaScript:",
+          "items": [
+            "المستخدم يكتب المهمة ويدوس زرار «إضافة» (click event)",
+            "الـ addEventListener يشغّل الـ Callback Function",
+            "ننشئ عنصر <li> جديد ونحط فيه النص بـ textContent",
+            "نضيف الـ <li> جوا الـ <ul> في الـ DOM بـ appendChild"
+          ],
+          "hint": "حدث ← تشغيل الدالة ← إنشاء العنصر ← إضافته للـ DOM.",
+          "why": "دي الدورة القياسية لأي ميزة تفاعلية في Vanilla JS!"
+        }
+      ]
+    },
+    {
+      "id": "js-boss",
+      "num": 6,
+      "title": "الاختبار الشامل — JS Knowledge Check",
+      "en": "Final Boss Exam (3 Hearts)",
+      "boss": true,
+      "stages": [
+        {
+          "id": "jb-1",
+          "type": "choice",
+          "prompt": "إيه أفضل طريقة لتغيير شكل عنصر في الـ DOM من JavaScript؟",
+          "options": [
+            { "t": "استخدام element.classList.add / toggle مع CSS classes جاهزة", "why": "عاش! أنضف وأسهل في الصيانة وبيفصل الـ CSS عن JS." },
+            { "t": "كتابة 15 سطر element.style في كل مكان", "why": "الـ style المباشر خليه بس للقيم الديناميكية (زي إحداثيات ماوس)." },
+            { "t": "تعديل ملف HTML يدوياً كل مرة", "why": "التعديل الحي بيتم عبر الـ DOM في JavaScript." }
+          ],
+          "answer": 0,
+          "hint": "افتكر الـ Best Practice في قسم DOM Manipulation."
+        },
+        {
+          "id": "jb-2",
+          "type": "choice",
+          "prompt": "إيه الفرق بين null و undefined في JavaScript؟",
+          "options": [
+            { "t": "null قيمة فاضية عن قصد، أما undefined فمتغير لسه متعطاش قيمة", "why": "بالظبط! صندوق فاضي عن قصد vs صندوق نسيت تملاه." },
+            { "t": "الاتنين نفس الشيء بالظبط", "why": "لأ، فيه فرق دلالي مهم بين إنك تفضّيه بنفسك وإنك تنساه." },
+            { "t": "null رقم و undefined نص", "why": "لأ، الاتنين أنواع مستقلة لقيم فارغة." }
+          ],
+          "answer": 0,
+          "hint": "تشبيه الصندوق الفاضي عن قصد."
+        },
+        {
+          "id": "jb-3",
+          "type": "choice",
+          "prompt": "أنهي دالة Array بتاخد قائمة وتطلع قائمة تانية بالعناصر اللي بتحقق شرط معين بس؟",
+          "options": [
+            { "t": "filter()", "why": "معلّم! filter بتصفّي القائمة حسب الشرط." },
+            { "t": "map()", "why": "map بترجع نفس عدد العناصر بعد تحويلهم." },
+            { "t": "push()", "why": "push بتضيف عنصر جديد في آخر الـ Array." }
+          ],
+          "answer": 0,
+          "hint": "تشبيه سلة الفاكهة والتفاح."
+        },
+        {
+          "id": "jb-4",
+          "type": "choice",
+          "prompt": "ليه بنفضّل === على == في JavaScript؟",
+          "options": [
+            { "t": "لأن === بتقارن القيمة والنوع مع بعض من غير تحويل تلقائي خادع", "why": "صح الصح! بتمنع مفاجآت زي 0 == false." },
+            { "t": "لأن == ممنوعة وبتعمل Syntax Error", "why": "== مش بتعمل Error لكنها خطيرة بسبب التحويل التلقائي." },
+            { "t": "لأن === بتشتغل للأرقام بس", "why": "=== بتشتغل مع كل الأنواع." }
+          ],
+          "answer": 0,
+          "hint": "Strict Equality = قيمة + نوع."
+        },
+        {
+          "id": "jb-5",
+          "type": "choice",
+          "prompt": "إيه الدالة الأساسية لربط حدث (زي click) بعنصر في الـ DOM؟",
+          "options": [
+            { "t": "element.addEventListener(\"click\", callback)", "why": "عاش يا بطل! ده قلب التفاعل في JavaScript." },
+            { "t": "element.listenClick()", "why": "مفيش دالة بالاسم ده في الـ DOM." },
+            { "t": "document.clickElement()", "why": "الدالة القياسية هي addEventListener." }
+          ],
+          "answer": 0,
+          "hint": "جرس الباب: add...Listener."
+        }
+      ]
+    }
+  ],
+  "recall": [
+    { "q": "إيه الفرق بين let و const و var؟", "a": "const ثابت (الافتراضي)، let متغير ينفع يتعدل، و var قديمة نبتعد عنها." },
+    { "q": "إيه الفرق بين null و undefined؟", "a": "null فاضي عن قصد، و undefined متغير لسه متعطاش قيمة." },
+    { "q": "إيه الفرق بين == و ===؟", "a": "== بتقارن القيمة بس مع تحويل تلقائي (خطير)، و === بتقارن القيمة والنوع مع بعض." },
+    { "q": "إمتى نستخدم for...of؟", "a": "لما نلف على عناصر Array واحد واحد بأبسط وأوضح طريقة." },
+    { "q": "إيه الفرق بين map و filter و reduce؟", "a": "map تحوّل كل عنصر، filter تصفّي حسب شرط، و reduce تجمع القائمة في قيمة واحدة." },
+    { "q": "يعني إيه Object Destructuring؟", "a": "استخراج خصائص Object في متغيرات بسطر واحد: const { name, age } = user;." },
+    { "q": "ليه classList أفضل من .style المباشر؟", "a": "لأنه أنضف وأسهل في الصيانة وبيفصل كود الـ CSS عن JavaScript." },
+    { "q": "إزاي نربط Click Event بزرار؟", "a": "btn.addEventListener(\"click\", () => { ... });." }
+  ]
+}
